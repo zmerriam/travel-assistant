@@ -1,0 +1,11 @@
+topic,method,reviews,top_words,share
+0,BERTopic,53,"trip, itinerary, add, manually, hotel, version, work, import",0.223
+2,BERTopic,38,"time, itinerary, update, travel, trip, help, work, trips",0.16
+1,BERTopic,37,"boarding, pass, boarding pass, check, wallet, passport, checked, apple wallet",0.155
+3,BERTopic,25,"email, password, link, account, sync, reset, new, order",0.105
+4,BERTopic,23,"subscription, paid, cancel, flight, free, refund, free trial, cancel subscription",0.097
+5,BERTopic,22,"email, emails, trip, share, send, account, support, sharing",0.092
+6,BERTopic,12,"credit, canadian, state, credit card, card, says, enter, address",0.05
+8,BERTopic,11,"flight, useless, getting, tracking, widget, wrong, fly, wifi",0.046
+7,BERTopic,10,"calendar, booking, details, 10 years, documents, calendar sync, 10, needs",0.042
+-1,BERTopic,7,(unclear: not close to any topic),0.029

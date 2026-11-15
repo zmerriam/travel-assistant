@@ -1,0 +1,10 @@
+complaint,reviews,share_of_low_star,apps_with_10pct_plus,trust_wording_rate,score
+"Building an itinerary: imports miss items, manual entry is hard",53,0.229,2,0.23,0.3286
+"Itinerary wrong, lost or slow to update after changes",38,0.165,2,0.37,0.2637
+Boarding pass hard to find or add to Wallet,37,0.16,1,0.11,0.148
+"Account, password reset and email-sync failures",25,0.108,1,0.52,0.1368
+"Paid plans, refunds and misleading price alerts",23,0.1,1,0.22,0.1017
+Forwarded emails not read; duplicates; trip sharing fails,22,0.095,1,0.09,0.0863
+Non-US card or address rejected,12,0.052,1,0.08,0.0468
+Flight details wrong or out of date,11,0.048,0,0.55,0.0372
+Booking details missing from the calendar,10,0.043,0,0.3,0.028

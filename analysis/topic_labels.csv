@@ -1,0 +1,11 @@
+topic,reviews,top_words,label,trust_related,notes
+0,53,"trip, itinerary, add, manually, hotel, version, work, import","Building an itinerary: imports miss items, manual entry is hard",partly,"Email/sync imports skip or duplicate bookings; can't add a hotel manually; auto-built itineraries miss trips; paywall prompts (TripIt, Wanderlog)"
+2,38,"time, itinerary, update, travel, trip, help, work, trips","Itinerary wrong, lost or slow to update after changes",yes,"Wrong flight day, itinerary deleted or lost after a crash, slow to catch up with changes (TripIt, Wanderlog)"
+1,37,"boarding, pass, boarding pass, check, wallet, passport, checked, apple wallet",Boarding pass hard to find or add to Wallet,partly,"United: boarding pass buried in menus, repeated check-in to get it, won't add to Apple Wallet"
+3,25,"email, password, link, account, sync, reset, new, order","Account, password reset and email-sync failures",no,"Password reset links expire, account setup loops, email integration drops (TripIt)"
+4,23,"subscription, paid, cancel, flight, free, refund, free trial, cancel subscription","Paid plans, refunds and misleading price alerts",no,"Subscription and refund problems, false fare-drop alerts, slow paid tools (TripIt, Concur, Wanderlog, United)"
+5,22,"email, emails, trip, share, send, account, support, sharing",Forwarded emails not read; duplicates; trip sharing fails,partly,"TripIt: forwarded confirmations ignored or duplicated (one tour 41 times), shared trips never arrive"
+6,12,"credit, canadian, state, credit card, card, says, enter, address",Non-US card or address rejected,no,"United: payment forms accept only US cards, states and addresses"
+8,11,"flight, useless, getting, tracking, widget, wrong, fly, wifi",Flight details wrong or out of date,yes,"Flight dates misread (one review: off by a day, $4,000 rebooking), status and gates not updated during travel (TripIt)"
+7,10,"calendar, booking, details, 10 years, documents, calendar sync, 10, needs",Booking details missing from the calendar,partly,"TripIt: calendar entries hold only a link, no booking reference or details offline; no calendar view"
+-1,7,(unclear: not close to any topic),,,

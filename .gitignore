@@ -5,6 +5,10 @@
 # Participant session logs (keep the folder, ignore the contents)
 data/*
 !data/.gitkeep
+# keep the survey CSV (IDs only, no names) so teammates can re-run the survey summary
+!data/survey_responses/
+data/survey_responses/*
+!data/survey_responses/survey_responses.csv
 
 # Python
 __pycache__/

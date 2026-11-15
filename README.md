@@ -1,17 +1,164 @@
-travel-assistant/
-├── app/
-│   ├── main.py         # Streamlit UI: itinerary, Q&A, study/live modes
-│   ├── extract.py      # document text -> itinerary records
-│   ├── qa.py           # question -> answer, source quote, status
-│   └── logger.py       # timestamped event log
-├── study/
-│   ├── trip_a/         # fictional booking PDFs and emails
-│   ├── trip_b/
-│   ├── answers.json    # frozen itinerary + answers, planted errors marked
-│   ├── tasks.md        # task questions and answer key
-│   └── survey.md       # confidence, trust, interview questions
-├── data/               # session logs (gitignored)
-├── .streamlit/
-│   └── secrets.toml    # API key (gitignored)
-├── requirements.txt
-└── README.md           # setup, and how to run a session
+# AI Travel Document & Itinerary Assistant
+
+CS5340 group project by **HCI Innovators**: Zachary Merriam, Najib Mosquera, Jason Balavey.
+
+Travelers juggle flight, hotel and car bookings spread across emails, PDFs and apps. We are designing an AI assistant that gathers them into one itinerary and answers questions from the traveler's own documents. The features come from two studies, set out in `report_deliverables/HCI_Innovators_Research_Method_and_Study_Plan.pdf`:
+
+- **Study 1, traveler survey (RQ1):** how people manage bookings and what they want from an assistant.
+- **Study 2, App Store review benchmark (RQ2):** what users of existing travel apps complain about most, mined from public reviews of six apps (TripIt, Mindtrip, Layla, Wanderlog, SAP Concur, United Airlines).
+
+This README explains how to recreate both analyses and summarizes what they found.
+
+## Repository layout
+
+| Path | What it holds |
+| --- | --- |
+| `app/` | The assistant prototype |
+| `analysis/` | Code for both studies (details in `analysis/README.md`) |
+| `analysis/outputs/` | Results: `survey_summary.md`, `report.md`, figures and tables |
+| `analysis/topic_labels.csv` | The team's names for the complaint topics found in Study 2 |
+| `data/survey_responses/` | Survey scans (never committed) and `survey_responses.csv`, one row per survey with IDs only |
+| `data/app_reviews/` | Collected App Store reviews and the collection log (not committed) |
+| `report_deliverables/` | Course submissions |
+
+## Recreate the analysis
+
+Commands are run from the repo folder. `make` works in WSL, macOS and Linux; each step also lists the plain `python` command.
+
+### 1. Set up Python (once)
+
+```
+conda env create -f environment.yml
+conda activate travel-assistant
+```
+
+Or, in any Python 3.11/3.12 environment: `pip install -r requirements.txt`. The first topic-modeling run downloads a small language model (about 90 MB).
+
+### 2. Study 1: summarize the survey
+
+1. Enter each completed survey as one row in `data/survey_responses/survey_responses.csv`. Use an ID (R01, R02, ...), never a name, and separate multiple answers with semicolons.
+2. Run `make survey` (or `python analysis/survey_summary.py`).
+
+This writes `analysis/outputs/survey_summary.md` and three charts, and refreshes the Study 1 results below.
+
+### 3. Study 2: collect and analyze App Store reviews
+
+Run `make reviews` (or `python analysis/run_all.py`). It takes 10 to 20 minutes, mostly pauses between requests to Apple, and runs six steps:
+
+| Step | What it does | Main output |
+| --- | --- | --- |
+| Collect | Pulls up to 500 recent reviews per app from the US, UK, Canadian and Australian App Stores; no reviewer names | `data/app_reviews/reviews_raw.csv`, `collection_log.csv` |
+| Clean | Removes duplicates; keeps reviews since 2023 that mention booking details | `analysis/outputs/cleaning_summary.csv`, `data_funnel.png` |
+| Explore | Star ratings, review volume over time and by app version, review length | `eda_summary.csv` and four charts |
+| Mine text | Distinctive words (TF-IDF), sentiment (VADER), complaint topics in 1–2 star reviews (BERTopic) | `tfidf_low_vs_high.csv`, `sentiment_by_app.csv`, `topic_info.csv` |
+| Benchmark | Share of each app's complaints in each topic; 20 example reviews per topic | `benchmark_matrix.csv`, `topic_examples.md`, `benchmark_heatmap.png` |
+| Report | Writes every table and chart into one report and refreshes the Study 2 results below | `analysis/outputs/report.md` |
+
+Each run **adds** new reviews to `reviews_raw.csv` rather than replacing it. Apple sometimes rate-limits requests and returns fewer reviews; `data/app_reviews/collection_log.csv` shows any store that stopped early. To re-run only the analysis on the reviews you already have, use `make analyze` (or `python analysis/run_all.py --skip-collect`).
+
+### 4. Name the complaint topics
+
+BERTopic groups the 1–2 star reviews into numbered topics with keyword lists. A person has to read sample reviews and give each topic a plain name:
+
+1. Read `analysis/outputs/topic_examples.md` (20 example reviews per topic).
+2. In `analysis/topic_labels.csv`, fill in `label` and mark `trust_related` as yes, partly or no. "Yes" means the topic is about wrong, missing or out-of-date information.
+3. Run `make labels` (or `python analysis/run_all.py --from benchmark`) to put the names into the charts, the ranking and this README.
+
+If a later run finds different topics, the old names are saved as `topic_labels_old.csv` and a fresh file is started, so names never land on the wrong topic.
+
+## Key results
+
+### Study 1: Traveler survey
+
+<!-- STUDY1:START -->
+*Generated by `make survey` from 3 responses (`data/survey_responses/survey_responses.csv`).*
+
+| Feature (Q5) | Mean importance (1–5) |
+| --- | --- |
+| Combining documents into one itinerary | 4.67 |
+| Flags for missing or conflicting information | 4.33 |
+| Seeing source text behind each answer | 4.00 |
+| Correcting the assistant's errors | 4.00 |
+| Asking questions in plain language | 3.67 |
+
+- **Hardest detail to find (Q4):** confirmation numbers, named by 3 of 3.
+- **When the assistant is unsure (Q6):** show the original document (2 of 3), ask me (1 of 3).
+- **Trust without checking (Q7):** mean 2.67 of 5. **Comfort uploading documents (Q8):** mean 3.00 of 5.
+- **Device (Q9):** phone (3 of 3).
+- **Open answers (Q10, Q12):** confirmation numbers hard to find or re-entered (3 of 3); gate changes or delays not updated (2 of 3); customer service contacts for each provider (2 of 3); logging in / account numbers for each app (1 of 3); restaurant recommendations (1 of 3).
+
+![survey_feature_ratings.png](analysis/outputs/figures/survey_feature_ratings.png)
+
+*Each row is a candidate feature (Q5). Grey dots are individual answers on a 1–5 importance scale; the blue dot and label show the mean. With few respondents, read the dots, not just the mean.*
+
+![survey_hardest_details.png](analysis/outputs/figures/survey_hardest_details.png)
+
+*How many respondents named each booking detail as hard to find (Q4, select all that apply). All answer options are shown, including those nobody picked.*
+
+![survey_trust.png](analysis/outputs/figures/survey_trust.png)
+
+*Left: what the assistant should do when unsure (Q6, one choice). Right: individual answers on trusting an AI answer without checking (Q7) and comfort uploading documents (Q8), 1–5; the blue dot is the mean.*
+
+Full summary, including every open answer: [`analysis/outputs/survey_summary.md`](analysis/outputs/survey_summary.md).
+<!-- STUDY1:END -->
+
+### Study 2: App-review benchmark
+
+<!-- STUDY2:START -->
+*Generated by `make analyze` / `make labels` on 2026-11-15.*
+
+3,310 reviews collected from 6 apps; **812** booking-related reviews since 2023-01-01 were analyzed, of which **231** are 1–2 stars and fall into a named complaint topic.
+
+Top complaint topics:
+
+| Complaint topic | Reviews | Share | Main apps (reviews) | Trust-related |
+| --- | --- | --- | --- | --- |
+| Building an itinerary: imports miss items, manual entry is hard | 53 | 23% | TripIt (26), Wanderlog (18) | partly |
+| Itinerary wrong, lost or slow to update after changes | 38 | 16% | TripIt (25), Wanderlog (8) | yes |
+| Boarding pass hard to find or add to Wallet | 37 | 16% | United Airlines (37) | partly |
+| Account, password reset and email-sync failures | 25 | 11% | TripIt (19), Wanderlog (3) | no |
+| Paid plans, refunds and misleading price alerts | 23 | 10% | TripIt (7), Wanderlog (6) | no |
+| Forwarded emails not read; duplicates; trip sharing fails | 22 | 10% | TripIt (22) | partly |
+
+![complaint_topics.png](analysis/outputs/figures/complaint_topics.png)
+
+*1–2 star reviews per complaint topic found by BERTopic and named by the team after reading 20 examples each. Color shows whether the topic fits our trust focus (wrong, missing or out-of-date information).*
+
+![benchmark_heatmap.png](analysis/outputs/figures/benchmark_heatmap.png)
+
+*Share of each app's 1–2 star reviews that falls in each complaint topic (rows sum to 100%). Grey rows (“too few”) have under 20 low-star reviews and do not set the color scale; read them with caution.*
+
+![ratings_by_app.png](analysis/outputs/figures/ratings_by_app.png)
+
+*Each bar splits one app's booking-related reviews by star rating; apps are sorted by their share of 1–2 star reviews (label). n is the number of reviews per app.*
+
+All figures and tables: [`analysis/outputs/report.md`](analysis/outputs/report.md).
+<!-- STUDY2:END -->
+
+### What we will design (Studies 1 and 2 together)
+
+Following step 6 of the study plan, we chose complaints that are common, fit our trust focus, and can be fixed in a prototype:
+
+1. **Imports you can check.** Every booking detail the assistant extracts is shown with the source text it came from. Missing or unclear fields are flagged, and the traveler can correct them.
+   - *Study 2:* the most common complaints about the itinerary apps (TripIt, Wanderlog) are imports that skip, duplicate or misread bookings.
+   - *Study 1:* when the assistant is unsure, respondents want the original document shown or to be asked, not a guess, and trust in unchecked AI answers is low.
+2. **Change and conflict flags.** When a newer email or document changes a date, time or gate, the assistant shows what changed. It flags details that are now out of date or contradict each other instead of quietly keeping one version.
+   - *Study 2:* complaints that itineraries and flight details are wrong or slow to update after changes.
+   - *Study 1:* gate changes came up in the open answers.
+   - *Team member's own booking emails:* one hotel had four different check-in answers, and a rental car stayed booked past a changed return date.
+3. **One itinerary with confirmation numbers and travel-day essentials.** Confirmation numbers, the boarding pass, gate and each company's customer-service contact sit in one place, ready to copy.
+   - *Study 1:* this is the top-rated feature, confirmation numbers are the hardest detail to find, and customer-service contacts were requested.
+   - *Study 2:* boarding passes are hard to find (United), and booking details are missing from calendar entries (TripIt).
+
+Out of scope: payment forms, account and password problems, and subscriptions. These are problems inside each company's own systems that our assistant cannot fix.
+
+### Limitations
+
+- **The survey is small.** It currently has three respondents, and one is a team member, so its numbers are directional.
+- **App Store reviews are self-selected and recent.** Apple's feed returns only the latest reviews, up to 500 per app per store, so complaint shares are relative signals, not prevalence.
+- **Mindtrip and Layla have too few reviews** in these four stores to benchmark. The heatmap marks them "too few."
+- **The booking-detail filter is keyword-based.** Topics can shift between runs as new reviews arrive, which is why topic names are re-checked after each run.
+
+## Visualization notes
+
+Every chart follows the same rules. The title states the takeaway, and the subtitle and caption say what is plotted and how many reviews or respondents it covers. Sample sizes appear wherever groups are small. Colors are colorblind-safe: red to blue for star ratings, one fixed color per app. Every answer option is shown, even ones nobody chose. All charts are regenerated from the data by the commands above.

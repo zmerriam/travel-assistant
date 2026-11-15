@@ -1,0 +1,7 @@
+app_name,"Building an itinerary: imports miss items, manual entry is hard","Itinerary wrong, lost or slow to update after changes",Boarding pass hard to find or add to Wallet,"Account, password reset and email-sync failures","Paid plans, refunds and misleading price alerts",Forwarded emails not read; duplicates; trip sharing fails,Non-US card or address rejected,Flight details wrong or out of date,Booking details missing from the calendar,Other / unclear
+Layla,0.667,0.333,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Mindtrip,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+SAP Concur,0.167,0.222,0.0,0.111,0.333,0.0,0.0,0.056,0.0,0.111
+TripIt,0.222,0.214,0.0,0.162,0.06,0.188,0.0,0.068,0.068,0.017
+United Airlines,0.017,0.0,0.617,0.017,0.067,0.0,0.2,0.033,0.033,0.017
+Wanderlog,0.486,0.216,0.0,0.081,0.162,0.0,0.0,0.0,0.0,0.054
