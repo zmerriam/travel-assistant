@@ -58,6 +58,26 @@ def top_topics_table(low, labels, k=6):
     return out.head(k), len(t)
 
 
+def label_status():
+    """One line saying who named the topics and how many a team member has reviewed."""
+    if not C.LABELS_FILE.exists():
+        return ""
+    lab = pd.read_csv(C.LABELS_FILE)
+    lab = lab[lab["topic"] != -1]
+    if lab.empty:
+        return ""
+    def filled(col):
+        return lab[col].fillna("").astype(str).str.strip() if col in lab else pd.Series("", index=lab.index)
+    by = sorted(set(v for v in filled("labeled_by") if v))
+    reviewed = int((filled("reviewed_by") != "").sum())
+    line = (f"Topic names drafted by {', '.join(by) if by else 'not recorded'}; "
+            f"reviewed by a team member for {reviewed} of {len(lab)} topics.")
+    if reviewed < len(lab):
+        line += (" Review pending: check each name against `analysis/outputs/topic_examples.md` and add your name "
+                 "in the `reviewed_by` column of `analysis/topic_labels.csv`.")
+    return line
+
+
 def main():
     cleaning = read("cleaning_summary.csv", index_col=0)
     eda = read("eda_summary.csv", index_col=0)
@@ -88,7 +108,8 @@ def main():
         L += [f"## 4c. Complaint topics in low-star reviews ({topics['method'].iloc[0]})", "",
               md_table(topics.drop(columns="method")), ""] + fig("complaint_topics.png")
     if matrix is not None:
-        L += ["## 5. Benchmark: app \u00d7 complaint", "",
+        status = label_status()
+        L += ["## 5. Benchmark: app \u00d7 complaint", "", status, "",
               "Example reviews per topic are in `topic_examples.md`; topic names come from `analysis/topic_labels.csv`.", ""]
         L += fig("benchmark_heatmap.png") + [md_table((matrix * 100).round(0).astype(int).astype(str) + "%"), ""]
     if cand is not None:
@@ -124,6 +145,9 @@ def main():
         if unnamed:
             body += ["> Topic names are not filled in yet: read `analysis/outputs/topic_examples.md`, name each topic in "
                      "`analysis/topic_labels.csv`, then run `make labels`.", ""]
+        status = label_status()
+        if status:
+            body += [f"*{status}*", ""]
         body += ["Top complaint topics:", "", md_table(table, index=False), ""]
         for f in ["complaint_topics.png", "benchmark_heatmap.png", "ratings_by_app.png"]:
             body += fig(f, prefix="analysis/outputs/figures/")

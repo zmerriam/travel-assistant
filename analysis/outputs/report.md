@@ -96,6 +96,8 @@ Generated 2026-11-15 by `analysis/run_all.py`. Apps: TripIt, Mindtrip, Layla, Wa
 
 ## 5. Benchmark: app × complaint
 
+Topic names drafted by Claude (AI draft); reviewed by a team member for 0 of 9 topics. Review pending: check each name against `analysis/outputs/topic_examples.md` and add your name in the `reviewed_by` column of `analysis/topic_labels.csv`.
+
 Example reviews per topic are in `topic_examples.md`; topic names come from `analysis/topic_labels.csv`.
 
 ![benchmark_heatmap.png](figures/benchmark_heatmap.png)

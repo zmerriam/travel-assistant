@@ -43,8 +43,14 @@ def load_labels(low):
         labels["label"] = ""
         labels["trust_related"] = ""
         labels["notes"] = ""
+        labels["labeled_by"] = ""       # who wrote the name (note AI drafts, e.g. "Claude (AI draft)")
+        labels["reviewed_by"] = ""      # team member who checked it against topic_examples.md
         labels.to_csv(C.LABELS_FILE, index=False)
         print(f"Created {C.LABELS_FILE.name}: fill in 'label' after reading topic_examples.md, then rerun.")
+    for col in ["labeled_by", "reviewed_by"]:      # files from before these columns existed
+        if col not in labels:
+            labels[col] = ""
+            labels.to_csv(C.LABELS_FILE, index=False)
     labels["label"] = labels["label"].fillna("").astype(str).str.strip()
     names = {r.topic: (r.label if r.label else f"Topic {r.topic}: {str(r.top_words).split(',')[0]}")
              for r in labels.itertuples()}

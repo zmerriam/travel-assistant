@@ -58,13 +58,33 @@ Each run **adds** new reviews to `reviews_raw.csv` rather than replacing it. App
 
 ### 4. Name the complaint topics
 
-BERTopic groups the 1–2 star reviews into numbered topics with keyword lists. A person has to read sample reviews and give each topic a plain name:
+BERTopic groups the 1–2 star reviews into numbered topics with keyword lists. A person has to read sample reviews and give each topic a plain name, as step 5 of the study plan requires:
 
-1. Read `analysis/outputs/topic_examples.md` (20 example reviews per topic).
-2. In `analysis/topic_labels.csv`, fill in `label` and mark `trust_related` as yes, partly or no. "Yes" means the topic is about wrong, missing or out-of-date information.
-3. Run `make labels` (or `python analysis/run_all.py --from benchmark`) to put the names into the charts, the ranking and this README.
+1. Read `analysis/outputs/topic_examples.md` (20 example reviews per topic, with the app and star rating).
+2. In `analysis/topic_labels.csv`, fill in `label`, `trust_related`, `notes` and `labeled_by` for each topic, using the rules below.
+3. Run `make labels` (or `python analysis/run_all.py --from benchmark`) to put the names into the charts, the ranking, `report.md` and this README.
+4. A second team member reviews the names, fills in `reviewed_by`, and runs `make labels` again.
 
-If a later run finds different topics, the old names are saved as `topic_labels_old.csv` and a fresh file is started, so names never land on the wrong topic.
+**How to name a topic**
+
+- Describe what goes wrong for the traveler in plain words ("Flight details wrong or out of date"), not the keyword list. Keep it under about 12 words.
+- If a topic mixes two complaints, name both, larger first, separated by a semicolon ("Forwarded emails not read; login and email-sync failures"). Say what is mixed in `notes`.
+- If the examples share no clear theme, start the name with "Mixed:" and mark `trust_related` as no.
+- Use `notes` for the main apps and one or two telling examples.
+
+**How to mark `trust_related`**
+
+| Value | Use it when | Examples |
+| --- | --- | --- |
+| yes | Most examples are about booking information that is wrong, missing, out of date or lost | Wrong flight date, deleted itinerary items |
+| partly | Some examples are about information quality or finding details, mixed with other problems | Imports failing alongside login trouble; boarding pass hard to find |
+| no | The topic is about something else | Payments, subscriptions, fees, crashes, expense workflows, airline service |
+
+**Who names and who reviews**
+
+Whoever writes a name puts their name in `labeled_by`. A different team member then checks it against the examples and puts their name in `reviewed_by`. If an AI assistant drafts the names, record that in `labeled_by` (for example "Claude (AI draft)"); a team member still reviews every name. The Study 2 results below show how many topics have been reviewed.
+
+If a later run finds different topics, the old file is saved as `topic_labels_old.csv` and a fresh one is started, so names never land on the wrong topic. Reviews that fit no topic go into "Other / unclear," which is left out of the ranking.
 
 ## Key results
 
@@ -109,6 +129,8 @@ Full summary, including every open answer: [`analysis/outputs/survey_summary.md`
 
 7,339 reviews collected from 6 apps; **1,496** booking-related reviews since 2023-01-01 were analyzed, of which **378** are 1–2 stars and fall into a named complaint topic.
 
+*Topic names drafted by Claude (AI draft); reviewed by a team member for 0 of 9 topics. Review pending: check each name against `analysis/outputs/topic_examples.md` and add your name in the `reviewed_by` column of `analysis/topic_labels.csv`.*
+
 Top complaint topics:
 
 | Complaint topic | Reviews | Share | Main apps (reviews) | Trust-related |
@@ -136,6 +158,8 @@ All figures and tables: [`analysis/outputs/report.md`](analysis/outputs/report.m
 <!-- STUDY2:END -->
 
 ### What we will design (Studies 1 and 2 together)
+
+*This section is written by hand and is never overwritten by the pipeline. It records the team's final pick (step 6 of the study plan).*
 
 Following step 6 of the study plan, we chose complaints that are common, fit our trust focus, and can be fixed in a prototype:
 
