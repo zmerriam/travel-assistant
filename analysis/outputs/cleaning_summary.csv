@@ -1,0 +1,7 @@
+app_name,raw,after_dedup,since_2023-01-01,analysis_set,kept_share
+Layla,19,19,19,9,0.47
+Mindtrip,49,49,49,13,0.27
+SAP Concur,2000,1998,930,83,0.04
+TripIt,2000,1999,1121,601,0.3
+United Airlines,1661,1661,1226,153,0.09
+Wanderlog,1610,1610,1467,637,0.4

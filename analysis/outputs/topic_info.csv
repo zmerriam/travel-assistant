@@ -1,0 +1,11 @@
+topic,method,reviews,top_words,share
+0,BERTopic,82,"email, password, account, emails, sync, work, tried, trip",0.202
+1,BERTopic,70,"boarding, pass, boarding pass, check, credit, card, credit card, wallet",0.173
+2,BERTopic,59,"free, trip, subscription, itinerary, day, planning, time, way",0.146
+4,BERTopic,45,"trip, trips, help, travel, information, pro, time, years",0.111
+3,BERTopic,41,"receipts, expense, upload, receipt, pdf, update, want, expenses",0.101
+-1,BERTopic,27,(unclear: not close to any topic),0.067
+5,BERTopic,25,"flight, flights, wrong, information, incorrect, trip, changing, useless",0.062
+7,BERTopic,23,"itinerary, time, update, delete, items, phone, open, trip",0.057
+8,BERTopic,19,"hotel, flights, reservation, manually, add, reservations, book, hotel reservations",0.047
+6,BERTopic,14,"upgrade, status, experience, number, available, seat, bag, understand",0.035

@@ -1,0 +1,10 @@
+complaint,reviews,share_of_low_star,apps_with_10pct_plus,trust_wording_rate,score
+Forwarded emails not imported; login and email-sync failures,82,0.217,3,0.34,0.3635
+Subscriptions and free trials; imports and itinerary building unreliable,59,0.156,2,0.17,0.1825
+Boarding pass hard to find or save to Wallet; check-in rejects non-US cards and addresses,70,0.185,1,0.09,0.1512
+"Imports, calendar details and trip sharing stopped working",45,0.119,1,0.29,0.1151
+Expense receipts won't upload; updates break claims and crash the app,41,0.108,1,0.39,0.1126
+Flight details wrong or out of date,25,0.066,1,0.44,0.0713
+Glitches delete or scramble itinerary items,23,0.061,1,0.26,0.0576
+"Airline fees, upgrades and service, not the app",14,0.037,1,0.29,0.0358
+"Hotel reservations can't be added, imported or booked",19,0.05,0,0.42,0.0355
