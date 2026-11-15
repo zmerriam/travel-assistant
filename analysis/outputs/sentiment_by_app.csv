@@ -1,7 +1,7 @@
 app_name,mean_compound,negative_share,mismatch_share
 Layla,0.537,0.111,0.111
-Mindtrip,-0.22,0.8,0.0
-SAP Concur,-0.141,0.621,0.276
-TripIt,0.465,0.211,0.088
-United Airlines,-0.049,0.468,0.13
-Wanderlog,0.76,0.077,0.073
+Mindtrip,0.28,0.385,0.077
+SAP Concur,-0.17,0.602,0.145
+TripIt,0.486,0.201,0.098
+United Airlines,0.019,0.464,0.131
+Wanderlog,0.778,0.06,0.046

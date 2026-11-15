@@ -7,11 +7,11 @@ Generated 2026-11-15 by `analysis/run_all.py`. Apps: TripIt, Mindtrip, Layla, Wa
 | app_name | raw | after_dedup | since_2023-01-01 | analysis_set | kept_share |
 | --- | --- | --- | --- | --- | --- |
 | Layla | 19 | 19 | 19 | 9 | 0.47 |
-| Mindtrip | 10 | 10 | 10 | 5 | 0.5 |
-| SAP Concur | 750 | 749 | 358 | 29 | 0.04 |
-| TripIt | 900 | 900 | 807 | 432 | 0.48 |
-| United Airlines | 950 | 950 | 592 | 77 | 0.08 |
-| Wanderlog | 681 | 681 | 634 | 260 | 0.38 |
+| Mindtrip | 49 | 49 | 49 | 13 | 0.27 |
+| SAP Concur | 2000 | 1998 | 930 | 83 | 0.04 |
+| TripIt | 2000 | 1999 | 1121 | 601 | 0.3 |
+| United Airlines | 1661 | 1661 | 1226 | 153 | 0.09 |
+| Wanderlog | 1610 | 1610 | 1467 | 637 | 0.4 |
 
 ![data_funnel.png](figures/data_funnel.png)
 
@@ -22,11 +22,11 @@ Generated 2026-11-15 by `analysis/run_all.py`. Apps: TripIt, Mindtrip, Layla, Wa
 | app_name | reviews | mean_stars | low_share | median_words | first_review | last_review |
 | --- | --- | --- | --- | --- | --- | --- |
 | Layla | 9 | 3.44 | 0.33 | 43.0 | 2026-05-10 | 2026-09-18 |
-| Mindtrip | 5 | 2.2 | 0.6 | 66.0 | 2025-09-11 | 2026-09-10 |
-| SAP Concur | 29 | 2.17 | 0.62 | 41.0 | 2023-09-17 | 2026-09-15 |
-| TripIt | 432 | 3.81 | 0.27 | 43.0 | 2023-01-12 | 2026-11-11 |
-| United Airlines | 77 | 1.81 | 0.78 | 40.0 | 2023-01-11 | 2026-11-13 |
-| Wanderlog | 260 | 4.32 | 0.14 | 56.0 | 2023-01-05 | 2026-11-13 |
+| Mindtrip | 13 | 3.31 | 0.31 | 58.0 | 2025-06-25 | 2026-09-10 |
+| SAP Concur | 83 | 1.75 | 0.8 | 39.0 | 2023-04-25 | 2026-11-10 |
+| TripIt | 601 | 3.84 | 0.26 | 43.0 | 2023-01-05 | 2026-11-11 |
+| United Airlines | 153 | 2.2 | 0.68 | 39.0 | 2023-01-11 | 2026-11-14 |
+| Wanderlog | 637 | 4.46 | 0.11 | 56.0 | 2023-01-01 | 2026-11-13 |
 
 ![ratings_by_app.png](figures/ratings_by_app.png)
 
@@ -46,9 +46,9 @@ Generated 2026-11-15 by `analysis/run_all.py`. Apps: TripIt, Mindtrip, Layla, Wa
 
 ## 4a. Distinctive words (TF-IDF)
 
-**More typical of 1–2 star reviews:** boarding, pass, boarding pass, work, account, useless, email, tried, support, waste, check, does, update, apple, says
+**More typical of 1–2 star reviews:** boarding, pass, boarding pass, work, email, tried, useless, account, password, sync, update, does, worst, card, waste
 
-**More typical of 4–5 star reviews:** travel, great, love, easy, place, planning, trips, best, plan, itinerary, trip, amazing, recommend, highly, helpful
+**More typical of 4–5 star reviews:** travel, love, great, easy, planning, itinerary, place, plan, best, trip, trips, amazing, recommend, places, highly
 
 ![tfidf_low_vs_high.png](figures/tfidf_low_vs_high.png)
 
@@ -61,11 +61,11 @@ Generated 2026-11-15 by `analysis/run_all.py`. Apps: TripIt, Mindtrip, Layla, Wa
 | app_name | mean_compound | negative_share | mismatch_share |
 | --- | --- | --- | --- |
 | Layla | 0.537 | 0.111 | 0.111 |
-| Mindtrip | -0.22 | 0.8 | 0.0 |
-| SAP Concur | -0.141 | 0.621 | 0.276 |
-| TripIt | 0.465 | 0.211 | 0.088 |
-| United Airlines | -0.049 | 0.468 | 0.13 |
-| Wanderlog | 0.76 | 0.077 | 0.073 |
+| Mindtrip | 0.28 | 0.385 | 0.077 |
+| SAP Concur | -0.17 | 0.602 | 0.145 |
+| TripIt | 0.486 | 0.201 | 0.098 |
+| United Airlines | 0.019 | 0.464 | 0.131 |
+| Wanderlog | 0.778 | 0.06 | 0.046 |
 
 ![sentiment_by_rating.png](figures/sentiment_by_rating.png)
 
@@ -79,16 +79,16 @@ Generated 2026-11-15 by `analysis/run_all.py`. Apps: TripIt, Mindtrip, Layla, Wa
 
 | topic | reviews | top_words | share |
 | --- | --- | --- | --- |
-| 0 | 53 | trip, itinerary, add, manually, hotel, version, work, import | 0.223 |
-| 2 | 38 | time, itinerary, update, travel, trip, help, work, trips | 0.16 |
-| 1 | 37 | boarding, pass, boarding pass, check, wallet, passport, checked, apple wallet | 0.155 |
-| 3 | 25 | email, password, link, account, sync, reset, new, order | 0.105 |
-| 4 | 23 | subscription, paid, cancel, flight, free, refund, free trial, cancel subscription | 0.097 |
-| 5 | 22 | email, emails, trip, share, send, account, support, sharing | 0.092 |
-| 6 | 12 | credit, canadian, state, credit card, card, says, enter, address | 0.05 |
-| 8 | 11 | flight, useless, getting, tracking, widget, wrong, fly, wifi | 0.046 |
-| 7 | 10 | calendar, booking, details, 10 years, documents, calendar sync, 10, needs | 0.042 |
-| -1 | 7 | (unclear: not close to any topic) | 0.029 |
+| 0 | 82 | email, password, account, emails, sync, work, tried, trip | 0.202 |
+| 1 | 70 | boarding, pass, boarding pass, check, credit, card, credit card, wallet | 0.173 |
+| 2 | 59 | free, trip, subscription, itinerary, day, planning, time, way | 0.146 |
+| 4 | 45 | trip, trips, help, travel, information, pro, time, years | 0.111 |
+| 3 | 41 | receipts, expense, upload, receipt, pdf, update, want, expenses | 0.101 |
+| -1 | 27 | (unclear: not close to any topic) | 0.067 |
+| 5 | 25 | flight, flights, wrong, information, incorrect, trip, changing, useless | 0.062 |
+| 7 | 23 | itinerary, time, update, delete, items, phone, open, trip | 0.057 |
+| 8 | 19 | hotel, flights, reservation, manually, add, reservations, book, hotel reservations | 0.047 |
+| 6 | 14 | upgrade, status, experience, number, available, seat, bag, understand | 0.035 |
 
 ![complaint_topics.png](figures/complaint_topics.png)
 
@@ -102,14 +102,14 @@ Example reviews per topic are in `topic_examples.md`; topic names come from `ana
 
 *Share of each app's 1–2 star reviews that falls in each complaint topic (rows sum to 100%). Grey rows (“too few”) have under 20 low-star reviews and do not set the color scale; read them with caution.*
 
-| app_name | Building an itinerary: imports miss items, manual entry is hard | Itinerary wrong, lost or slow to update after changes | Boarding pass hard to find or add to Wallet | Account, password reset and email-sync failures | Paid plans, refunds and misleading price alerts | Forwarded emails not read; duplicates; trip sharing fails | Non-US card or address rejected | Flight details wrong or out of date | Booking details missing from the calendar | Other / unclear |
+| app_name | Forwarded emails not read; login and email-sync failures | Boarding pass hard to find; check-in payment and passport steps fail | Subscriptions and free trials; planning tools that don't hold up | Trip details no longer imported, shown or shared reliably | Expense receipts and app updates that break claims | Flight details wrong or out of date | Itinerary items deleted, mis-timed or laggy | Hotel and other reservations can't be added or import wrong | Fees, upgrades and airline service | Other / unclear |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Layla | 67% | 33% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
-| Mindtrip | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
-| SAP Concur | 17% | 22% | 0% | 11% | 33% | 0% | 0% | 6% | 0% | 11% |
-| TripIt | 22% | 21% | 0% | 16% | 6% | 19% | 0% | 7% | 7% | 2% |
-| United Airlines | 2% | 0% | 62% | 2% | 7% | 0% | 20% | 3% | 3% | 2% |
-| Wanderlog | 49% | 22% | 0% | 8% | 16% | 0% | 0% | 0% | 0% | 5% |
+| Layla | 0% | 0% | 33% | 33% | 0% | 0% | 0% | 33% | 0% | 0% |
+| Mindtrip | 0% | 0% | 50% | 0% | 25% | 0% | 25% | 0% | 0% | 0% |
+| SAP Concur | 17% | 0% | 2% | 6% | 47% | 2% | 3% | 8% | 0% | 17% |
+| TripIt | 35% | 0% | 15% | 22% | 3% | 10% | 6% | 4% | 1% | 4% |
+| United Airlines | 8% | 66% | 2% | 1% | 1% | 8% | 1% | 0% | 12% | 2% |
+| Wanderlog | 12% | 1% | 42% | 7% | 4% | 0% | 14% | 8% | 1% | 10% |
 
 ## 6. Candidate complaints
 
@@ -117,15 +117,15 @@ Ranked by share of low-star reviews, how many apps (with enough reviews) show th
 
 | complaint | reviews | share_of_low_star | apps_with_10pct_plus | trust_wording_rate | score |
 | --- | --- | --- | --- | --- | --- |
-| Building an itinerary: imports miss items, manual entry is hard | 53 | 0.229 | 2 | 0.23 | 0.3286 |
-| Itinerary wrong, lost or slow to update after changes | 38 | 0.165 | 2 | 0.37 | 0.2637 |
-| Boarding pass hard to find or add to Wallet | 37 | 0.16 | 1 | 0.11 | 0.148 |
-| Account, password reset and email-sync failures | 25 | 0.108 | 1 | 0.52 | 0.1368 |
-| Paid plans, refunds and misleading price alerts | 23 | 0.1 | 1 | 0.22 | 0.1017 |
-| Forwarded emails not read; duplicates; trip sharing fails | 22 | 0.095 | 1 | 0.09 | 0.0863 |
-| Non-US card or address rejected | 12 | 0.052 | 1 | 0.08 | 0.0468 |
-| Flight details wrong or out of date | 11 | 0.048 | 0 | 0.55 | 0.0372 |
-| Booking details missing from the calendar | 10 | 0.043 | 0 | 0.3 | 0.028 |
+| Forwarded emails not read; login and email-sync failures | 82 | 0.217 | 3 | 0.34 | 0.3635 |
+| Subscriptions and free trials; planning tools that don't hold up | 59 | 0.156 | 2 | 0.17 | 0.1825 |
+| Boarding pass hard to find; check-in payment and passport steps fail | 70 | 0.185 | 1 | 0.09 | 0.1512 |
+| Trip details no longer imported, shown or shared reliably | 45 | 0.119 | 1 | 0.29 | 0.1151 |
+| Expense receipts and app updates that break claims | 41 | 0.108 | 1 | 0.39 | 0.1126 |
+| Flight details wrong or out of date | 25 | 0.066 | 1 | 0.44 | 0.0713 |
+| Itinerary items deleted, mis-timed or laggy | 23 | 0.061 | 1 | 0.26 | 0.0576 |
+| Fees, upgrades and airline service | 14 | 0.037 | 1 | 0.29 | 0.0358 |
+| Hotel and other reservations can't be added or import wrong | 19 | 0.05 | 0 | 0.42 | 0.0355 |
 
 ## Limitations
 
