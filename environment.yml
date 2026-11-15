@@ -1,0 +1,19 @@
+# Conda alternative to requirements.txt:  conda env create -f environment.yml  then  conda activate travel-assistant
+# umap-learn and hdbscan come from conda-forge, which avoids build problems on Windows.
+name: travel-assistant
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pandas
+  - numpy
+  - requests
+  - matplotlib
+  - scikit-learn
+  - umap-learn
+  - hdbscan
+  - pip
+  - pip:
+      - vaderSentiment
+      - bertopic
+      - sentence-transformers
