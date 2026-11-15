@@ -172,40 +172,40 @@ The team member's own booking emails show the same problems in one traveler's tr
 
 ### Design requirements
 
-Each requirement is marked **Must** (in the December 1 prototype) or **Should** (if time allows). Each lists the evidence behind it, the matching guideline from Amershi et al.'s 18 Guidelines for Human-AI Interaction (G1–G18), and how the design review will check it. The checks use the team member's real trips, anonymized, as test cases.
+Each requirement is marked **Must** (in the December 1 prototype) or **Should** (if time allows). Each lists the evidence behind it and the matching guideline from Amershi et al.'s 18 Guidelines for Human-AI Interaction (G1–G18). Together, the Evidence and Guideline columns are the starting point for the requirement trace and heuristic review described under Next steps.
 
 **Feature 1: Imports you can check**
 
-| ID | Requirement | Priority | Evidence | Guideline | How we check it |
-| --- | --- | --- | --- | --- | --- |
-| F1.1 | Every extracted detail (date, time, confirmation number, address) shows the source sentence and document it came from, one tap away. | Must | Emails not imported (82); survey: show the original document (2 of 3), source text rated 4.00 | G11 Make clear why the system did what it did | Every field of the October trip can be traced to its source. |
-| F1.2 | After each import, a summary lists every booking found and every expected detail that is missing. An email or document is never dropped silently. | Must | Emails not imported (82); hotel reservations missing (19) | G2 Make clear how well the system can do what it can do | Importing the October trip lists flight, hotel and car, and flags the agency email's missing check-in time. |
-| F1.3 | A detail the assistant can't find or isn't sure of is marked "not found" or "unsure". The assistant asks instead of filling in a guess. | Must | Survey: nobody chose "give its best guess"; trust 2.67 of 5 | G10 Scope services when in doubt | No field shows a value that isn't in a source document. |
-| F1.4 | The traveler can edit any detail or add a booking by hand. Edits are kept, marked as entered by the traveler, and not overwritten by a later import. | Must | Hotel reservations can't be added by hand (19); imports misread bookings (subscription topic); survey: correcting errors rated 4.00 | G9 Support efficient correction | A corrected date survives re-importing the same email. |
+| ID | Requirement | Priority | Evidence | Guideline |
+| --- | --- | --- | --- | --- |
+| F1.1 | Every extracted detail (date, time, confirmation number, address) shows the source sentence and document it came from, one tap away. | Must | Emails not imported (82); survey: show the original document (2 of 3), source text rated 4.00 | G11 Make clear why the system did what it did |
+| F1.2 | After each import, a summary lists every booking found and every expected detail that is missing. An email or document is never dropped silently. | Must | Emails not imported (82); hotel reservations missing (19) | G2 Make clear how well the system can do what it can do |
+| F1.3 | A detail the assistant can't find or isn't sure of is marked "not found" or "unsure". The assistant asks instead of filling in a guess. | Must | Survey: nobody chose "give its best guess"; trust 2.67 of 5 | G10 Scope services when in doubt |
+| F1.4 | The traveler can edit any detail or add a booking by hand. Edits are kept, marked as entered by the traveler, and not overwritten by a later import. | Must | Hotel reservations can't be added by hand (19); imports misread bookings (subscription topic); survey: correcting errors rated 4.00 | G9 Support efficient correction |
 
 **Feature 2: Change and conflict flags**
 
-| ID | Requirement | Priority | Evidence | Guideline | How we check it |
-| --- | --- | --- | --- | --- | --- |
-| F2.1 | When a newer document updates a booking, the assistant shows what changed (old value, new value, both sources) before using the new value. | Must | Flight details wrong or out of date (25); eight re-issued May itineraries with no change summary | G11 Make clear why the system did what it did | Loading the May trip's re-issues shows each change, such as the dropped Munich–Stuttgart flights and the added rental car. |
-| F2.2 | When sources disagree on the same detail, the assistant shows every value with its source and a flag instead of picking one. This applies in answers too. | Must | Four different check-in answers for one October hotel; survey: conflict flags rated 4.33 | G10 Scope services when in doubt | Asking "What time can I check in?" for the October hotel returns a flagged conflict listing each source's answer. |
-| F2.3 | The assistant flags details that a change left inconsistent with the rest of the trip, such as a rental car booked past the new return flight. | Should | Rental car not updated after the August flight change; glitches scramble items (23) | G4 Show contextually relevant information | The August trip flags the car drop-off after the return flight. |
-| F2.4 | Nothing disappears silently. Cancelled or replaced items stay visible, marked as cancelled or replaced, with undo. | Should | Glitches delete itinerary items (23); cancelled items left as active (in the flight-details topic) | G9 Support efficient correction | Cancelling a booking marks it cancelled, and undo restores it. |
+| ID | Requirement | Priority | Evidence | Guideline |
+| --- | --- | --- | --- | --- |
+| F2.1 | When a newer document updates a booking, the assistant shows what changed (old value, new value, both sources) before using the new value. | Must | Flight details wrong or out of date (25); eight re-issued May itineraries with no change summary | G11 Make clear why the system did what it did |
+| F2.2 | When sources disagree on the same detail, the assistant shows every value with its source and a flag instead of picking one. This applies in answers too. | Must | Four different check-in answers for one October hotel; survey: conflict flags rated 4.33 | G10 Scope services when in doubt |
+| F2.3 | The assistant flags details that a change left inconsistent with the rest of the trip, such as a rental car booked past the new return flight. | Should | Rental car not updated after the August flight change; glitches scramble items (23) | G4 Show contextually relevant information |
+| F2.4 | Nothing disappears silently. Cancelled or replaced items stay visible, marked as cancelled or replaced, with undo. | Should | Glitches delete itinerary items (23); cancelled items left as active (in the flight-details topic) | G9 Support efficient correction |
 
 **Feature 3: One itinerary with confirmation numbers and travel-day essentials**
 
-| ID | Requirement | Priority | Evidence | Guideline | How we check it |
-| --- | --- | --- | --- | --- | --- |
-| F3.1 | Each booking shows all of its reference numbers (airline, agency, hotel, car), each labeled with the company and copyable with one tap. | Must | Survey: confirmation numbers hard to find (3 of 3) and re-entered (3 of 3); at least eight reference numbers on one trip | G4 Show contextually relevant information | Every code on the October trip appears, labeled, and copies correctly. |
-| F3.2 | On a travel day, the home screen opens on the next item's essentials: time, terminal or gate from the documents, confirmation number, and a link to the boarding pass. | Must | Boarding pass hard to find (70; 66% of United's complaints); survey: one itinerary rated 4.67 | G3 Time services based on context | With the date set to a travel day, the essentials show without searching. |
-| F3.3 | Each booking lists the company's customer-service contact if a document gives one, and says so if none does. | Should | Survey: customer-service contacts requested (2 of 3) | G4 Show contextually relevant information | Each October booking shows a contact or "not in documents". |
-| F3.4 | Calendar entries the assistant creates include the booking details (confirmation number, address, times), not just a link. | Should | Calendar entries hold only a link (about 15 reviews in the imports-stopped-working topic) | G4 Show contextually relevant information | An exported calendar event contains the confirmation number and address. |
+| ID | Requirement | Priority | Evidence | Guideline |
+| --- | --- | --- | --- | --- |
+| F3.1 | Each booking shows all of its reference numbers (airline, agency, hotel, car), each labeled with the company and copyable with one tap. | Must | Survey: confirmation numbers hard to find (3 of 3) and re-entered (3 of 3); at least eight reference numbers on one trip | G4 Show contextually relevant information |
+| F3.2 | On a travel day, the home screen opens on the next item's essentials: time, terminal or gate from the documents, confirmation number, and a link to the boarding pass. | Must | Boarding pass hard to find (70; 66% of United's complaints); survey: one itinerary rated 4.67 | G3 Time services based on context |
+| F3.3 | Each booking lists the company's customer-service contact if a document gives one, and says so if none does. | Should | Survey: customer-service contacts requested (2 of 3) | G4 Show contextually relevant information |
+| F3.4 | Calendar entries the assistant creates include the booking details (confirmation number, address, times), not just a link. | Should | Calendar entries hold only a link (about 15 reviews in the imports-stopped-working topic) | G4 Show contextually relevant information |
 
 ### Build priority for the December 1 prototype
 
 1. **Itinerary home screen (F3.1, F3.2).** This is the shell everything else attaches to.
 2. **Import with sources and flags (F1.1–F1.4).** This addresses the largest group of complaints.
-3. **Change and conflict flags (F2.1, F2.2),** tested on the October and May trips' real conflicts.
+3. **Change and conflict flags (F2.1, F2.2).**
 4. **Should items (F2.3, F2.4, F3.3, F3.4)** if time allows.
 
 ### Design implications
@@ -216,6 +216,24 @@ Each requirement is marked **Must** (in the December 1 prototype) or **Should** 
 - **Live alerts are future work.** Respondents asked for immediate gate and delay alerts. Those need airline data feeds, so the prototype flags changes found in documents only.
 
 Out of scope: payment forms, account and password problems, subscriptions, expense receipts, and airline fees and service. These are problems inside each company's own systems that our assistant cannot fix.
+
+### Next steps
+
+These follow the Design and evaluation (RQ3) section and project plan in `report_deliverables/HCI_Innovators_Research_Method_and_Study_Plan.pdf`.
+
+| Phase | Dates | What happens | Owners |
+| --- | --- | --- | --- |
+| Collect | Nov 8–15 (done) | Survey closed; App Store reviews collected | Zachary Merriam |
+| Analyze | Nov 15–22 (done) | EDA and topic modeling; top complaints chosen | Zachary Merriam |
+| Design and build | Nov 22–Dec 1 | Turn the requirements above into specs and build the prototype, starting with the Must items in build-priority order; prototype ready Dec 1 | Jason Balavey, Najib Mosquera |
+| Review and report | Dec 2–13 | Requirement trace and heuristic review (below); slides; presentation Dec 7; final documentation Dec 13 | All three |
+
+We can't recruit travelers with upcoming trips in time, so the prototype is evaluated without participants, using the study plan's two methods:
+
+1. **Requirement trace.** Each requirement (F1.1–F3.4) is already linked to its survey or review finding in the Evidence column. For each one, we record whether the prototype satisfies it.
+2. **Heuristic review.** Each team member scores the prototype against the 18 Guidelines for Human-AI Interaction [Amershi et al. 2019]. We then reconcile the scores.
+
+We report both results descriptively and list what a future user study should test.
 
 ### Limitations
 
