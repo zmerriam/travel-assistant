@@ -128,11 +128,11 @@ Top complaint topics:
 
 | Complaint topic | Reviews | Share | Main apps (reviews) | Trust-related |
 | --- | --- | --- | --- | --- |
-| Forwarded emails not read; login and email-sync failures | 82 | 22% | TripIt (54), SAP Concur (11) | partly |
-| Boarding pass hard to find; check-in payment and passport steps fail | 70 | 19% | United Airlines (69), Wanderlog (1) | partly |
-| Subscriptions and free trials; planning tools that don't hold up | 59 | 16% | Wanderlog (30), TripIt (23) | no |
-| Trip details no longer imported, shown or shared reliably | 45 | 12% | TripIt (34), Wanderlog (5) | partly |
-| Expense receipts and app updates that break claims | 41 | 11% | SAP Concur (31), TripIt (5) | no |
+| Forwarded emails not imported; login and email-sync failures | 82 | 22% | TripIt (54), SAP Concur (11) | partly |
+| Boarding pass hard to find or save to Wallet; check-in rejects non-US cards and addresses | 70 | 19% | United Airlines (69), Wanderlog (1) | partly |
+| Subscriptions and free trials; imports and itinerary building unreliable | 59 | 16% | Wanderlog (30), TripIt (23) | partly |
+| Imports, calendar details and trip sharing stopped working | 45 | 12% | TripIt (34), Wanderlog (5) | partly |
+| Expense receipts won't upload; updates break claims and crash the app | 41 | 11% | SAP Concur (31), TripIt (5) | no |
 | Flight details wrong or out of date | 25 | 7% | TripIt (16), United Airlines (8) | yes |
 
 ![complaint_topics.png](analysis/outputs/figures/complaint_topics.png)

@@ -102,7 +102,7 @@ Example reviews per topic are in `topic_examples.md`; topic names come from `ana
 
 *Share of each app's 1–2 star reviews that falls in each complaint topic (rows sum to 100%). Grey rows (“too few”) have under 20 low-star reviews and do not set the color scale; read them with caution.*
 
-| app_name | Forwarded emails not read; login and email-sync failures | Boarding pass hard to find; check-in payment and passport steps fail | Subscriptions and free trials; planning tools that don't hold up | Trip details no longer imported, shown or shared reliably | Expense receipts and app updates that break claims | Flight details wrong or out of date | Itinerary items deleted, mis-timed or laggy | Hotel and other reservations can't be added or import wrong | Fees, upgrades and airline service | Other / unclear |
+| app_name | Forwarded emails not imported; login and email-sync failures | Boarding pass hard to find or save to Wallet; check-in rejects non-US cards and addresses | Subscriptions and free trials; imports and itinerary building unreliable | Imports, calendar details and trip sharing stopped working | Expense receipts won't upload; updates break claims and crash the app | Flight details wrong or out of date | Glitches delete or scramble itinerary items | Hotel reservations can't be added, imported or booked | Airline fees, upgrades and service, not the app | Other / unclear |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Layla | 0% | 0% | 33% | 33% | 0% | 0% | 0% | 33% | 0% | 0% |
 | Mindtrip | 0% | 0% | 50% | 0% | 25% | 0% | 25% | 0% | 0% | 0% |
@@ -117,15 +117,15 @@ Ranked by share of low-star reviews, how many apps (with enough reviews) show th
 
 | complaint | reviews | share_of_low_star | apps_with_10pct_plus | trust_wording_rate | score |
 | --- | --- | --- | --- | --- | --- |
-| Forwarded emails not read; login and email-sync failures | 82 | 0.217 | 3 | 0.34 | 0.3635 |
-| Subscriptions and free trials; planning tools that don't hold up | 59 | 0.156 | 2 | 0.17 | 0.1825 |
-| Boarding pass hard to find; check-in payment and passport steps fail | 70 | 0.185 | 1 | 0.09 | 0.1512 |
-| Trip details no longer imported, shown or shared reliably | 45 | 0.119 | 1 | 0.29 | 0.1151 |
-| Expense receipts and app updates that break claims | 41 | 0.108 | 1 | 0.39 | 0.1126 |
+| Forwarded emails not imported; login and email-sync failures | 82 | 0.217 | 3 | 0.34 | 0.3635 |
+| Subscriptions and free trials; imports and itinerary building unreliable | 59 | 0.156 | 2 | 0.17 | 0.1825 |
+| Boarding pass hard to find or save to Wallet; check-in rejects non-US cards and addresses | 70 | 0.185 | 1 | 0.09 | 0.1512 |
+| Imports, calendar details and trip sharing stopped working | 45 | 0.119 | 1 | 0.29 | 0.1151 |
+| Expense receipts won't upload; updates break claims and crash the app | 41 | 0.108 | 1 | 0.39 | 0.1126 |
 | Flight details wrong or out of date | 25 | 0.066 | 1 | 0.44 | 0.0713 |
-| Itinerary items deleted, mis-timed or laggy | 23 | 0.061 | 1 | 0.26 | 0.0576 |
-| Fees, upgrades and airline service | 14 | 0.037 | 1 | 0.29 | 0.0358 |
-| Hotel and other reservations can't be added or import wrong | 19 | 0.05 | 0 | 0.42 | 0.0355 |
+| Glitches delete or scramble itinerary items | 23 | 0.061 | 1 | 0.26 | 0.0576 |
+| Airline fees, upgrades and service, not the app | 14 | 0.037 | 1 | 0.29 | 0.0358 |
+| Hotel reservations can't be added, imported or booked | 19 | 0.05 | 0 | 0.42 | 0.0355 |
 
 ## Limitations
 

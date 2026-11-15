@@ -26,7 +26,7 @@ Top words: (unclear: not close to any topic)
 - [SAP Concur, 1★] Cannot import expenses as the import button disappeared.. Huge problem
 - [SAP Concur, 1★] Why is this app over 500mb. It usually can get the job done for basic booking and management of existing reservations but why on earth is this app over 500mb?! This is insanity
 
-## Forwarded emails not read; login and email-sync failures (82 reviews)
+## Forwarded emails not imported; login and email-sync failures (82 reviews)
 Top words: email, password, account, emails, sync, work, tried, trip
 
 - [TripIt, 1★] Waste of time. It used to be really great, but now I am having endless problems login in and it is not importing data. I am giving up. If anyone from the developer is reading this  just undo whatever you’ve done in the last few years, or if it is not an ongoing concern take down the website and app
@@ -50,7 +50,7 @@ Top words: email, password, account, emails, sync, work, tried, trip
 - [Wanderlog, 1★] Less than useless. I sent every email I had about my trip. The airline booking and hotels were fine, everything else it ignored. Now I have to go through everything manually. I have so many  restaurants and tours planned this thing should all of that for me. Now it is a total waste of my time. And to think I just paid for the yearly plan. Ugh!
 - [TripIt, 1★] Useless. Installed, not a single trip recognized by the app. If I feel like forwarding mails to an app I’d rather run lists on my phone. Account canceled and deleted
 
-## Boarding pass hard to find; check-in payment and passport steps fail (70 reviews)
+## Boarding pass hard to find or save to Wallet; check-in rejects non-US cards and addresses (70 reviews)
 Top words: boarding, pass, boarding pass, check, credit, card, credit card, wallet
 
 - [United Airlines, 1★] Worst airline app. You can’t pay for anything on the app with a credit card unless it is from the US… so all foreign travelers have to wait on the phone to make a simple payment for a seat upgrade. And since you can’t make any purchases on the flight unless you’ve registered your credit card prior to the flight, then, unless you’re an American citizen, you can’t eat or purchase anything during the...
@@ -74,7 +74,7 @@ Top words: boarding, pass, boarding pass, check, credit, card, credit card, wall
 - [United Airlines, 1★] This app sucks for Canadians. Checked in for a flight and my stored passport and NEXUX card didn’t show up, then when I was actually checked in the process to retrieve my boarding pass was absolutely painful.  Got on my flight and the on demand entertainment options were made of un-obtainium.  The developers have clearly never done any QA testing
 - [United Airlines, 1★] Garbage app. Between myself and the other person I’m travelling with we have both collectively had to check in 7 times to get a boarding pass added to our phone’s wallets.  One finally worked with Google wallet and the other still will not add to my Apple wallet.  The app does not accept any credit cards without a US address, which is absolutely pathetic for an international airline.  Buggy garbag...
 
-## Subscriptions and free trials; planning tools that don't hold up (59 reviews)
+## Subscriptions and free trials; imports and itinerary building unreliable (59 reviews)
 Top words: free, trip, subscription, itinerary, day, planning, time, way
 
 - [TripIt, 1★] Use Chat GPT instead. Does not import everything like it says it does. I’ve sent multiple emails and pdfs for our comprehensive itinerary to include theater and show documents and nothing. Don’t waste your money or time. It will just cause frustration prior to your trip
@@ -98,7 +98,7 @@ Top words: free, trip, subscription, itinerary, day, planning, time, way
 - [Wanderlog, 2★] Great Concept, Heavily Overpriced. $69aud to get the pro version.  It's too much to justify. I just wanted something for ease of access, though you're better off having the free version for planning and saving any tickets to your phone.  Would of loved to support Wanderlog if it were reasonable
 - [TripIt, 1★] Dreadful. Clumsy app. Limited functionality. When I was using TripCase, my flight itinerary would automatically be sent to the app. Tripit has limited functionality and I have to manually forward the itineraries. Waste of time
 
-## Expense receipts and app updates that break claims (41 reviews)
+## Expense receipts won't upload; updates break claims and crash the app (41 reviews)
 Top words: receipts, expense, upload, receipt, pdf, update, want, expenses
 
 - [SAP Concur, 1★] Broken feature. A feature that I actually use was to upload receipts. Now when I try to upload receipts from my iOS device the app crashes! A PDF file from an email needs to be attached to my expense item. Now I have to go into a web browser to do it since tv app won't.   Much frustration from this app which is getting worse, not better
@@ -122,7 +122,7 @@ Top words: receipts, expense, upload, receipt, pdf, update, want, expenses
 - [SAP Concur, 1★] Full of bug and getting worse. Mileage is getting worse now showing route. And when you add multiple is gets it completely wrong.  Multiple add expenses photos was such a useful feature.  Useless than it want mobile signal to take photo and upload with out crashing.  Not being able to amend data on claim once create is useless .   Claim status is useless and out of date as does not match the email...
 - [TripIt, 1★] Don’t do it. I purchased this exclusively to upload a PDF itinerary via Mac. It did not work as promised at all; I reached out for support and was told to speak to Apple support
 
-## Trip details no longer imported, shown or shared reliably (45 reviews)
+## Imports, calendar details and trip sharing stopped working (45 reviews)
 Top words: trip, trips, help, travel, information, pro, time, years
 
 - [Wanderlog, 2★] American date format does my head in. I trialled this app alongside others for an upcoming trip. The main reason for me deleting this app was not being able to change the date format to DD/MM. That, alongside the app being really busy with stuff which overshadowed useful itinerary information, was just too overwhelming.   I‘ve gone with an App that has normal date formats and a straightforward ’it...
@@ -170,7 +170,7 @@ Top words: flight, flights, wrong, information, incorrect, trip, changing, usele
 - [United Airlines, 1★] Worst trip. Keep changing gates back and forward
 - [United Airlines, 2★] Mobile Website Wrapper App. The app is frequently challenging to use because it lacks support for Canadian currency. Additionally, the flight search feature utilizes an in-app mobile browser that is prone to glitches and necessitates frequent sign-ins as it initiates new browser authentication sessions. Flight updates are convenient and work well, but they should be easier to disable. The iPhone d...
 
-## Fees, upgrades and airline service (14 reviews)
+## Airline fees, upgrades and service, not the app (14 reviews)
 Top words: upgrade, status, experience, number, available, seat, bag, understand
 
 - [United Airlines, 1★] Frustrating experience. Tried to get checked in and couldn’t add a Canadian credit for my luggage. Tried log in to the site said my email wasn’t a valid united membership but said it was in use when I tried to register
@@ -188,7 +188,7 @@ Top words: upgrade, status, experience, number, available, seat, bag, understand
 - [United Airlines, 1★] A Disappointing Customer Service Experience. I have become increasingly disappointed with United Airlines and what feels like its growing tendency to nickel-and-dime customers over every expense.   Recently, I assisted during an in-flight medical emergency. As a medical professional, I was happy to help, and I certainly did not do so expecting anything in return. However, the flight crew offered m...
 - [United Airlines, 1★] Your advertised fare deceptive. Poor experience.. United, what the hell happened? Bringing a bag on a trip used to be assumed. Now it's an "add-on." Every other part of the fare gets stripped down and sold back to you piece by piece, and the headline price becomes a bait number that no one actually pays.  Then at check-in you wouldn't let me proceed without a credit card on file. That looks like a...
 
-## Itinerary items deleted, mis-timed or laggy (23 reviews)
+## Glitches delete or scramble itinerary items (23 reviews)
 Top words: itinerary, time, update, delete, items, phone, open, trip
 
 - [Wanderlog, 2★] Laggy and glitchy. The app is getting laggy and glitchy. Also very hard to navigate! Map won’t update after scrolling to certain days of itineraries. Very frustrating
@@ -212,7 +212,7 @@ Top words: itinerary, time, update, delete, items, phone, open, trip
 - [TripIt, 1★] Let down. I’ve been using this app since 2016 and sadly it is not what it used to be. Multiple bugs and problems with it. Email syncing no longer works, new activities won’t save and if they do it will be in the wrong time zone and will save over 5 different times, resulting in having to delete the rest but the one I wanted. Adding any new activities takes a very long time to save, if it does save...
 - [Wanderlog, 1★] I really wanted this app. For whatever reason, when I try to open the app it won’t open. All I can get it to do is show the logo, but it won’t open the actual app. Over 3 days it opened one time, and I uploaded all of my flight, car, and Airbnb details. I have tried multiple times to open it again and no luck. I have offloaded it and redownloaded it, I have restarted my phone and nothing. Has anyo...
 
-## Hotel and other reservations can't be added or import wrong (19 reviews)
+## Hotel reservations can't be added, imported or booked (19 reviews)
 Top words: hotel, flights, reservation, manually, add, reservations, book, hotel reservations
 
 - [TripIt, 2★] Great service poor app. I’ve been a Pro subscriber for well over a decade but this app has not kept up. You can’t share info to it except via email, and that often fails. It can’t even parse reservations email from Marriott, one of the largest hotel chains in the world! I have contacted tech support and they say to enter info manually. Gee, thanks
