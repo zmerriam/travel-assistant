@@ -1,0 +1,97 @@
+import { BedDouble, Car, ChevronDown, Plane } from 'lucide-react'
+import { useState } from 'react'
+import { CopyButton } from '../../../components/CopyButton'
+import type { Booking, BookingType } from '../../../types/trip'
+
+const bookingIcons: Record<BookingType, typeof Plane> = {
+  flight: Plane,
+  hotel: BedDouble,
+  car: Car,
+}
+
+const iconColors: Record<BookingType, string> = {
+  flight: 'bg-sky-100 text-sky-700',
+  hotel: 'bg-orange-100 text-orange-700',
+  car: 'bg-emerald-100 text-emerald-700',
+}
+
+interface BookingCardProps {
+  booking: Booking
+}
+
+export function BookingCard({ booking }: BookingCardProps) {
+  const [isOpen, setIsOpen] = useState(booking.type === 'flight')
+  const Icon = bookingIcons[booking.type]
+
+  return (
+    <article className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+      <button
+        type="button"
+        onClick={() => setIsOpen((current) => !current)}
+        className="flex w-full items-center gap-3 px-4 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-600"
+        aria-expanded={isOpen}
+        aria-controls={`${booking.id}-details`}
+      >
+        <span
+          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${iconColors[booking.type]}`}
+        >
+          <Icon size={20} aria-hidden="true" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="flex items-center gap-2">
+            <span className="truncate text-sm font-bold text-slate-950">
+              {booking.title}
+            </span>
+            {booking.status === 'checked-in' && (
+              <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
+                Checked in
+              </span>
+            )}
+          </span>
+          <span className="mt-0.5 block truncate text-xs text-slate-500">
+            {booking.dateLabel} · {booking.subtitle}
+          </span>
+        </span>
+        <ChevronDown
+          size={19}
+          className={`shrink-0 text-slate-400 transition-transform ${
+            isOpen ? 'rotate-180' : ''
+          }`}
+          aria-hidden="true"
+        />
+      </button>
+
+      {isOpen && (
+        <div
+          id={`${booking.id}-details`}
+          className="border-t border-slate-100 px-4 pb-4 pt-3"
+        >
+          <p className="text-xs font-medium text-slate-500">{booking.timeLabel}</p>
+          <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-3">
+            {booking.details.map((detail) => (
+              <div key={detail.label}>
+                <dt className="text-[11px] text-slate-400">{detail.label}</dt>
+                <dd className="mt-0.5 text-sm font-semibold text-slate-800">
+                  {detail.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-4 space-y-2">
+            <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">
+              Reference numbers
+            </p>
+            {booking.references.map((reference) => (
+              <CopyButton
+                key={`${reference.label}-${reference.value}`}
+                label={reference.label}
+                value={reference.value}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+    </article>
+  )
+}

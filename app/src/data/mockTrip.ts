@@ -1,0 +1,81 @@
+import type { Trip } from '../types/trip'
+
+export const mockTrip: Trip = {
+  id: 'trip-sfo-2026',
+  title: 'San Francisco',
+  destination: 'California',
+  dateRange: 'Nov 22–26, 2026',
+  travelerName: 'Jason',
+  nextItem: {
+    eyebrow: 'Up next · Today',
+    route: 'Newark to San Francisco',
+    dateLabel: 'Sunday, November 22',
+    departureTime: '2:35 PM',
+    departureCode: 'EWR',
+    departureCity: 'Newark',
+    arrivalTime: '5:54 PM',
+    arrivalCode: 'SFO',
+    arrivalCity: 'San Francisco',
+    terminal: 'C',
+    gate: 'C71',
+    boardingTime: '1:55 PM',
+    reference: {
+      label: 'United confirmation',
+      value: 'H7K2PL',
+    },
+    boardingPassUrl: '#boarding-pass',
+  },
+  bookings: [
+    {
+      id: 'flight-ua-1847',
+      type: 'flight',
+      title: 'United UA 1847',
+      subtitle: 'EWR → SFO',
+      dateLabel: 'Sun, Nov 22',
+      timeLabel: '2:35 PM–5:54 PM',
+      status: 'checked-in',
+      details: [
+        { label: 'Terminal', value: 'C' },
+        { label: 'Gate', value: 'C71' },
+        { label: 'Seat', value: '21A' },
+      ],
+      references: [
+        { label: 'United confirmation', value: 'H7K2PL' },
+        { label: 'Agency trip ID', value: 'TR-408219' },
+      ],
+    },
+    {
+      id: 'hotel-harbor-court',
+      type: 'hotel',
+      title: 'Harbor Court Hotel',
+      subtitle: '2 nights · Embarcadero',
+      dateLabel: 'Nov 22–24',
+      timeLabel: 'Check-in from 3:00 PM',
+      status: 'confirmed',
+      details: [
+        { label: 'Address', value: '165 Steuart St' },
+        { label: 'Room', value: 'King room' },
+      ],
+      references: [
+        { label: 'Hotel confirmation', value: 'HC-982641' },
+        { label: 'Booking.com PIN', value: '7394' },
+      ],
+    },
+    {
+      id: 'car-hertz',
+      type: 'car',
+      title: 'Hertz rental car',
+      subtitle: 'SFO Rental Car Center',
+      dateLabel: 'Nov 24–26',
+      timeLabel: 'Pick up at 10:00 AM',
+      status: 'confirmed',
+      details: [
+        { label: 'Vehicle', value: 'Midsize SUV' },
+        { label: 'Return', value: 'Nov 26, 9:00 AM' },
+      ],
+      references: [
+        { label: 'Hertz confirmation', value: 'K47910382' },
+      ],
+    },
+  ],
+}
