@@ -1,7 +1,13 @@
 import { BedDouble, Car, ChevronDown, Plane } from 'lucide-react'
 import { useState } from 'react'
 import { CopyButton } from '../../../components/CopyButton'
-import type { Booking, BookingType } from '../../../types/trip'
+import type { Booking, BookingDetail, BookingType } from '../../../types/trip'
+
+function detailValue(detail: BookingDetail): string {
+  if (detail.status === 'not_found') return 'Not found'
+  if (detail.status === 'unsure') return 'Unsure'
+  return detail.value ?? ''
+}
 
 const bookingIcons: Record<BookingType, typeof Plane> = {
   flight: Plane,
@@ -72,7 +78,7 @@ export function BookingCard({ booking }: BookingCardProps) {
               <div key={detail.label}>
                 <dt className="text-[11px] text-slate-400">{detail.label}</dt>
                 <dd className="mt-0.5 text-sm font-semibold text-slate-800">
-                  {detail.value}
+                  {detailValue(detail)}
                 </dd>
               </div>
             ))}
