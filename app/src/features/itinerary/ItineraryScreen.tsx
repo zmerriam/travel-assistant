@@ -1,10 +1,84 @@
 import { mockTrip } from '../../data/mockTrip'
+import { foundField } from '../../domain/field'
+import { nextTravelItem, type ScheduledItem } from '../../domain/nextTravelItem'
+import type { TravelDayItem } from '../../types/trip'
 import { BookingCard } from './components/BookingCard'
 import { BottomNavigation } from './components/BottomNavigation'
 import { NextTravelCard } from './components/NextTravelCard'
 import { TripHeader } from './components/TripHeader'
 
-export function ItineraryScreen() {
+type ScreenItem = ScheduledItem & { display?: TravelDayItem }
+
+const sampleTravelDay = new Date('2026-11-22T12:00:00Z')
+
+function sampleItems(): ScreenItem[] {
+  const next = mockTrip.nextItem
+  const documentId = 'sample-itinerary'
+
+  return [
+    {
+      id: 'sample-next-flight',
+      startsAt: '2026-11-22T14:35:00Z',
+      terminal: foundField({
+        value: next.terminal,
+        source: { documentId, sentence: `Depart from terminal ${next.terminal}.` },
+        author: 'import',
+      }),
+      gate: foundField({
+        value: next.gate,
+        source: { documentId, sentence: `Gate ${next.gate}.` },
+        author: 'import',
+      }),
+      time: foundField({
+        value: next.departureTime,
+        source: { documentId, sentence: `Departure time is ${next.departureTime}.` },
+        author: 'import',
+      }),
+      confirmation: {
+        label: next.reference.label,
+        field: foundField({
+          value: next.reference.value,
+          source: { documentId, sentence: `Confirmation ${next.reference.value}.` },
+          author: 'import',
+        }),
+      },
+      boardingPassUrl: 'https://example.com/boarding-pass',
+      display: next,
+    },
+  ]
+}
+
+function toCardItem(item: ScreenItem): TravelDayItem {
+  return {
+    eyebrow: item.display?.eyebrow ?? 'Up next',
+    route: item.display?.route ?? 'Next booking',
+    dateLabel: item.display?.dateLabel ?? '',
+    departureTime: item.time.value,
+    departureCode: item.display?.departureCode ?? '',
+    departureCity: item.display?.departureCity ?? '',
+    arrivalTime: item.display?.arrivalTime ?? '',
+    arrivalCode: item.display?.arrivalCode ?? '',
+    arrivalCity: item.display?.arrivalCity ?? '',
+    terminal: item.terminal?.value ?? '—',
+    gate: item.gate?.value ?? '—',
+    boardingTime: item.display?.boardingTime ?? '',
+    reference: {
+      label: item.confirmation.label,
+      value: item.confirmation.field.value,
+    },
+    boardingPassUrl: item.boardingPassUrl ?? '',
+  }
+}
+
+export function ItineraryScreen({
+  now = sampleTravelDay,
+  items = sampleItems(),
+}: {
+  now?: Date
+  items?: readonly ScreenItem[]
+} = {}) {
+  const next = nextTravelItem(items, now)
+
   return (
     <div className="mx-auto min-h-screen max-w-[480px] bg-[#f7f8fa] shadow-app">
       <main id="itinerary">
@@ -15,7 +89,7 @@ export function ItineraryScreen() {
           dateRange={mockTrip.dateRange}
         />
 
-        <NextTravelCard item={mockTrip.nextItem} />
+        {next ? <NextTravelCard item={toCardItem(next)} /> : null}
 
         <section aria-labelledby="bookings-heading" className="px-4 pb-28 pt-8 sm:px-6">
           <div className="mb-4 flex items-end justify-between">
