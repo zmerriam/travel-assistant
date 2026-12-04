@@ -9,6 +9,33 @@ function detailValue(detail: BookingDetail): string {
   return detail.value ?? ''
 }
 
+function DetailSource({ detail }: { detail: BookingDetail }) {
+  const [open, setOpen] = useState(false)
+  const sentence = detail.source?.sentence ?? ''
+  const showControl =
+    sentence !== '' && detail.status !== 'not_found' && detail.status !== 'unsure'
+  if (!showControl || !detail.source) return null
+
+  return (
+    <div className="mt-1">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((current) => !current)}
+        className="text-xs font-bold text-sky-700 underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+      >
+        View source
+      </button>
+      {open && (
+        <p className="mt-1 max-w-full break-words text-xs leading-5 text-slate-600">
+          <span className="block font-semibold text-slate-500">{detail.source.documentId}</span>
+          {detail.source.sentence}
+        </p>
+      )}
+    </div>
+  )
+}
+
 const bookingIcons: Record<BookingType, typeof Plane> = {
   flight: Plane,
   hotel: BedDouble,
@@ -80,6 +107,7 @@ export function BookingCard({ booking }: BookingCardProps) {
                 <dd className="mt-0.5 text-sm font-semibold text-slate-800">
                   {detailValue(detail)}
                 </dd>
+                <DetailSource detail={detail} />
               </div>
             ))}
           </dl>

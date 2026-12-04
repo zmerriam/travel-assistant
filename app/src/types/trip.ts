@@ -13,6 +13,10 @@ export interface BookingDetail {
   label: string
   value: string | null
   status?: DetailState
+  source?: {
+    documentId: string
+    sentence: string
+  }
 }
 
 export interface Booking {
