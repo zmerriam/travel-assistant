@@ -82,3 +82,41 @@ export const referenceNumberTrip = {
     { label: 'Loyalty number', field: imported('UA998120', 'ref-loyalty', 'Loyalty number UA998120.') },
   ],
 }
+
+/** One travel day: a flight this afternoon, a later flight, and a hotel tomorrow. */
+export const travelDayTrip = {
+  id: 'travel-day',
+  flight: {
+    id: 'flight-afternoon',
+    startsAt: '2026-11-22T14:35:00Z',
+    terminal: imported('C', 'travel-day-flight', 'Depart from terminal C.'),
+    gate: imported('C71', 'travel-day-flight', 'Gate C71.'),
+    time: imported('2:35 PM', 'travel-day-flight', 'Departure time is 2:35 PM.'),
+    confirmation: {
+      label: 'United confirmation',
+      field: imported('K4P18Q', 'travel-day-flight', 'Confirmation K4P18Q.'),
+    },
+  },
+  laterFlight: {
+    id: 'flight-evening',
+    startsAt: '2026-11-22T18:05:00Z',
+    terminal: imported('B', 'travel-day-later', 'Depart from terminal B.'),
+    gate: imported('B12', 'travel-day-later', 'Gate B12.'),
+    time: imported('6:05 PM', 'travel-day-later', 'Departure time is 6:05 PM.'),
+    confirmation: {
+      label: 'United confirmation',
+      field: imported('Q18LM2', 'travel-day-later', 'Confirmation Q18LM2.'),
+    },
+  },
+  hotel: {
+    id: 'hotel-tomorrow',
+    startsAt: '2026-11-23T15:00:00Z',
+    terminal: null,
+    gate: null,
+    time: imported('3:00 PM', 'travel-day-hotel', 'Check-in is at 3:00 PM.'),
+    confirmation: {
+      label: 'Hotel confirmation',
+      field: imported('HT-190442', 'travel-day-hotel', 'Hotel confirmation HT-190442.'),
+    },
+  },
+}
