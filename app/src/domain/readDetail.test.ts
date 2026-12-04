@@ -72,4 +72,35 @@ describe('readDetail', () => {
     expect(vague.status).toBe('unsure')
     expect(vague.value).toBeNull()
   })
+
+  it('stores the document sentence that contains a found confirmation', () => {
+    const text =
+      'Your flight departs at 2:35 PM. Confirmation number H7K2PL. Have a good trip.'
+    const documentId = 'flight-email'
+    const found = readDetail({ kind: 'confirmation', text, documentId })
+
+    expect(found).toMatchObject({
+      status: 'found',
+      value: 'H7K2PL',
+      source: { documentId, sentence: 'Confirmation number H7K2PL.' },
+    })
+    expect(text.includes(found.source.sentence)).toBe(true)
+    expect(found.source.sentence).not.toBe('Confirmation H7K2PL.')
+  })
+
+  it('does not invent a source sentence when the detail is unsure or not found', () => {
+    const unsure = readDetail({
+      kind: 'confirmation',
+      text: 'Your confirmation will be sent later.',
+      documentId: 'flight-email',
+    })
+    const missing = readDetail({
+      kind: 'check_in',
+      text: 'Your room is on the fourth floor.',
+      documentId,
+    })
+
+    expect(unsure.source.sentence).toBe('')
+    expect(missing.source.sentence).toBe('')
+  })
 })
