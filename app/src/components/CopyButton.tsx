@@ -19,6 +19,8 @@ export function CopyButton({ label, value }: CopyButtonProps) {
   async function copyValue() {
     try {
       await navigator.clipboard.writeText(value)
+      setCopied(true)
+      return
     } catch {
       const input = document.createElement('textarea')
       input.value = value
@@ -26,10 +28,10 @@ export function CopyButton({ label, value }: CopyButtonProps) {
       input.style.opacity = '0'
       document.body.appendChild(input)
       input.select()
-      document.execCommand('copy')
+      const copiedByCommand = document.execCommand('copy')
       input.remove()
+      if (copiedByCommand) setCopied(true)
     }
-    setCopied(true)
   }
 
   return (
