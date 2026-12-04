@@ -7,6 +7,14 @@ export interface ReferenceNumber {
   value: string
 }
 
+export type DetailState = 'found' | 'unsure' | 'not_found'
+
+export interface BookingDetail {
+  label: string
+  value: string | null
+  status?: DetailState
+}
+
 export interface Booking {
   id: string
   type: BookingType
@@ -15,10 +23,7 @@ export interface Booking {
   dateLabel: string
   timeLabel: string
   status: BookingStatus
-  details: Array<{
-    label: string
-    value: string
-  }>
+  details: BookingDetail[]
   references: ReferenceNumber[]
 }
 
