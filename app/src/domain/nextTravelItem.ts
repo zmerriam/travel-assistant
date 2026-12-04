@@ -12,12 +12,13 @@ export interface ScheduledItem {
   gate: FoundField | null
   time: FoundField
   confirmation: LabeledConfirmation
+  boardingPassUrl?: string
 }
 
-export function nextTravelItem(
-  items: readonly ScheduledItem[],
+export function nextTravelItem<T extends ScheduledItem>(
+  items: readonly T[],
   now: Date,
-): ScheduledItem | null {
+): T | null {
   const nowMs = now.getTime()
 
   return (

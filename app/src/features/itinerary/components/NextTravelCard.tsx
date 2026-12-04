@@ -2,6 +2,37 @@ import { ArrowRight, ExternalLink, Plane, QrCode } from 'lucide-react'
 import { CopyButton } from '../../../components/CopyButton'
 import type { TravelDayItem } from '../../../types/trip'
 
+function httpsUrl(value: string): string | null {
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' ? url.href : null
+  } catch {
+    return null
+  }
+}
+
+function BoardingPass({ url }: { url: string }) {
+  const href = httpsUrl(url)
+  if (!href) {
+    return (
+      <p className="flex min-h-12 w-full items-center justify-center rounded-2xl bg-white/10 px-4 py-3 text-center text-sm font-bold text-slate-100">
+        Boarding pass is not available yet.
+      </p>
+    )
+  }
+
+  return (
+    <a
+      href={href}
+      className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-sky-500 px-4 py-3 text-sm font-bold text-slate-950 transition hover:bg-sky-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+    >
+      <QrCode size={18} />
+      Open boarding pass
+      <ExternalLink size={15} className="ml-1 opacity-60" />
+    </a>
+  )
+}
+
 interface NextTravelCardProps {
   item: TravelDayItem
 }
@@ -70,14 +101,7 @@ export function NextTravelCard({ item }: NextTravelCardProps) {
 
         <div className="space-y-3 bg-slate-900/90 px-5 py-5 sm:px-7">
           <CopyButton label={item.reference.label} value={item.reference.value} />
-          <a
-            href={item.boardingPassUrl}
-            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-sky-500 px-4 py-3 text-sm font-bold text-slate-950 transition hover:bg-sky-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
-          >
-            <QrCode size={18} />
-            Open boarding pass
-            <ExternalLink size={15} className="ml-1 opacity-60" />
-          </a>
+          <BoardingPass url={item.boardingPassUrl} />
         </div>
       </div>
     </section>
