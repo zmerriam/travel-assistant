@@ -1,9 +1,13 @@
+import { useState } from 'react'
 import { mockTrip } from '../../data/mockTrip'
 import { foundField } from '../../domain/field'
 import { nextTravelItem, type ScheduledItem } from '../../domain/nextTravelItem'
+import { sampleImportDocuments } from '../../domain/sampleDocuments'
+import { summarizeImport, type ImportSummary } from '../../domain/summarizeImport'
 import type { TravelDayItem } from '../../types/trip'
 import { BookingCard } from './components/BookingCard'
 import { BottomNavigation } from './components/BottomNavigation'
+import { ImportSummaryPanel } from './components/ImportSummaryPanel'
 import { NextTravelCard } from './components/NextTravelCard'
 import { TripHeader } from './components/TripHeader'
 
@@ -78,6 +82,7 @@ export function ItineraryScreen({
   items?: readonly ScreenItem[]
 } = {}) {
   const next = nextTravelItem(items, now)
+  const [importSummary, setImportSummary] = useState<ImportSummary | null>(null)
 
   return (
     <div className="mx-auto min-h-screen max-w-[480px] bg-[#f7f8fa] shadow-app">
@@ -108,6 +113,15 @@ export function ItineraryScreen({
               {mockTrip.bookings.length} items
             </span>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setImportSummary(summarizeImport(sampleImportDocuments))}
+            className="mb-4 min-h-12 w-full rounded-2xl bg-slate-950 px-4 py-3 text-sm font-bold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2"
+          >
+            Import sample documents
+          </button>
+          {importSummary ? <ImportSummaryPanel summary={importSummary} /> : null}
 
           <div className="space-y-3">
             {mockTrip.bookings.map((booking) => (
