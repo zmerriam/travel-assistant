@@ -1,3 +1,5 @@
+import type { Conflict } from '../domain/conflicts'
+
 export type BookingType = 'flight' | 'hotel' | 'car'
 
 export type BookingStatus = 'upcoming' | 'checked-in' | 'confirmed'
@@ -29,6 +31,8 @@ export interface Booking {
   status: BookingStatus
   details: BookingDetail[]
   references: ReferenceNumber[]
+  /** Details whose documents disagree. Every value is kept; none is picked. */
+  conflicts?: Conflict[]
 }
 
 export interface TravelDayItem {
