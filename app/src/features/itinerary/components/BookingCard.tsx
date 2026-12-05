@@ -1,7 +1,9 @@
 import { BedDouble, Car, ChevronDown, Plane } from 'lucide-react'
 import { useState } from 'react'
 import { CopyButton } from '../../../components/CopyButton'
+import type { Conflict } from '../../../domain/conflicts'
 import type { Booking, BookingDetail, BookingType } from '../../../types/trip'
+import { ConflictBlock } from './ConflictBlock'
 
 function detailValue(detail: BookingDetail): string {
   if (detail.status === 'not_found') return 'Not found'
@@ -36,6 +38,12 @@ function DetailSource({ detail }: { detail: BookingDetail }) {
   )
 }
 
+/** The conflict a free-text label mentions, so the card never shows one value for it. */
+function conflictMentionedIn(text: string, conflicts: Conflict[]): Conflict | undefined {
+  const lower = text.toLowerCase()
+  return conflicts.find((conflict) => lower.includes(conflict.detail.toLowerCase()))
+}
+
 const bookingIcons: Record<BookingType, typeof Plane> = {
   flight: Plane,
   hotel: BedDouble,
@@ -55,6 +63,11 @@ interface BookingCardProps {
 export function BookingCard({ booking }: BookingCardProps) {
   const [isOpen, setIsOpen] = useState(booking.type === 'flight')
   const Icon = bookingIcons[booking.type]
+  const conflicts = booking.conflicts ?? []
+  const conflictedDetails = new Set(conflicts.map((conflict) => conflict.detail))
+  const conflictInTimeLabel = conflictMentionedIn(booking.timeLabel, conflicts)
+  const visibleDetails = booking.details.filter((detail) => !conflictedDetails.has(detail.label))
+
 
   return (
     <article className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
@@ -75,6 +88,11 @@ export function BookingCard({ booking }: BookingCardProps) {
             <span className="truncate text-sm font-bold text-slate-950">
               {booking.title}
             </span>
+            {conflicts.length > 0 && (
+              <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-800">
+                Sources disagree
+              </span>
+            )}
             {booking.status === 'checked-in' && (
               <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
                 Checked in
@@ -99,9 +117,22 @@ export function BookingCard({ booking }: BookingCardProps) {
           id={`${booking.id}-details`}
           className="border-t border-slate-100 px-4 pb-4 pt-3"
         >
-          <p className="text-xs font-medium text-slate-500">{booking.timeLabel}</p>
+          {conflictInTimeLabel ? (
+            <p className="text-xs font-semibold text-amber-800">
+              {conflictInTimeLabel.detail}: see the different answers below
+            </p>
+          ) : (
+            <p className="text-xs font-medium text-slate-500">{booking.timeLabel}</p>
+          )}
+          {conflicts.length > 0 && (
+            <div className="mt-3 space-y-3">
+              {conflicts.map((conflict) => (
+                <ConflictBlock key={conflict.detail} conflict={conflict} />
+              ))}
+            </div>
+          )}
           <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-3">
-            {booking.details.map((detail) => (
+            {visibleDetails.map((detail) => (
               <div key={detail.label}>
                 <dt className="text-[11px] text-slate-400">{detail.label}</dt>
                 <dd className="mt-0.5 text-sm font-semibold text-slate-800">
