@@ -1,6 +1,6 @@
 # Study 2: App-review benchmark results
 
-Generated 2026-11-15 by `analysis/run_all.py`. Apps: TripIt, Mindtrip, Layla, Wanderlog, SAP Concur, United Airlines. Stores: US, GB, CA, AU. Reviews since 2023-01-01.
+Generated 2026-12-05 by `analysis/run_all.py`. Apps: TripIt, Mindtrip, Layla, Wanderlog, SAP Concur, United Airlines. Stores: US, GB, CA, AU. Reviews since 2023-01-01.
 
 ## 1–2. Collection and cleaning
 
