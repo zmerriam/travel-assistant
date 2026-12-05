@@ -1,4 +1,19 @@
+import { findConflicts } from '../domain/conflicts'
+import { foundField } from '../domain/field'
 import type { Trip } from '../types/trip'
+
+/** A made-up document sentence for the sample trip (not a real booking). */
+function sampleDocument(value: string, documentId: string, sentence: string) {
+  return foundField({ value, source: { documentId, sentence }, author: 'import' })
+}
+
+/** Made-up hotel documents that disagree on check-in, like the October hotel in our study. */
+const harborCourtCheckIn = [
+  sampleDocument('3:00 PM', 'harbor-court-confirmation', 'Check-in time is 3:00 PM.'),
+  sampleDocument('4:00 PM', 'harbor-court-update', 'We have updated check-in to 4:00 PM.'),
+  sampleDocument('2:00 PM', 'booking-site-receipt', 'Earliest check-in is 2:00 PM.'),
+  sampleDocument('12:00 PM', 'harbor-court-follow-up', 'Your room will be ready at 12:00 PM.'),
+]
 
 export const mockTrip: Trip = {
   id: 'trip-sfo-2026',
@@ -60,6 +75,7 @@ export const mockTrip: Trip = {
         { label: 'Hotel confirmation', value: 'HC-982641' },
         { label: 'Booking.com PIN', value: '7394' },
       ],
+      conflicts: findConflicts({ 'Check-in': harborCourtCheckIn }),
     },
     {
       id: 'car-hertz',
