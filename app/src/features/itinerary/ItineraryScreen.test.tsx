@@ -1,4 +1,5 @@
 import { cleanup, render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it } from 'vitest'
 import { travelDayTrip } from '../../domain/fixtures'
 import type { ScheduledItem } from '../../domain/nextTravelItem'
@@ -68,5 +69,20 @@ describe('ItineraryScreen', () => {
     expect(document.body.innerHTML).not.toContain('javascript:')
     expect(screen.getByText('Boarding pass is not available yet.')).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /open boarding pass/i })).not.toBeInTheDocument()
+  })
+
+  it('shows the sample import summary, including the empty document', async () => {
+    const user = userEvent.setup()
+    render(<ItineraryScreen />)
+
+    expect(screen.queryByText('garage-note')).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Import sample documents' }))
+
+    const summary = screen.getByRole('region', { name: 'Import summary' })
+    expect(within(summary).getByText('flight')).toBeInTheDocument()
+    expect(within(summary).getByText('hotel')).toBeInTheDocument()
+    expect(within(summary).getByText('Not found')).toBeInTheDocument()
+    expect(within(summary).getByText('garage-note')).toBeInTheDocument()
+    expect(within(summary).getByText('may-trip-note')).toBeInTheDocument()
   })
 })
