@@ -1,15 +1,17 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { mockTrip, sampleReimport } from '../../data/mockTrip'
 import { foundField } from '../../domain/field'
 import { nextTravelItem, type ScheduledItem } from '../../domain/nextTravelItem'
 import { sampleImportDocuments } from '../../domain/sampleDocuments'
 import { summarizeImport, type ImportSummary } from '../../domain/summarizeImport'
 import type { Booking, TravelDayItem } from '../../types/trip'
+import { attentionItems, attentionLabel } from './attention'
 import { applyImport } from './bookingRecords'
 import { AddBookingForm } from './components/AddBookingForm'
 import { BookingCard } from './components/BookingCard'
 import { BottomNavigation } from './components/BottomNavigation'
 import { ImportSummaryPanel } from './components/ImportSummaryPanel'
+import { NotificationsPanel } from './components/NotificationsPanel'
 import { NextTravelCard } from './components/NextTravelCard'
 import { TripHeader } from './components/TripHeader'
 
@@ -88,6 +90,21 @@ export function ItineraryScreen({
   const [bookings, setBookings] = useState<Booking[]>(() => mockTrip.bookings)
   const [adding, setAdding] = useState(false)
   const [addedCount, setAddedCount] = useState(0)
+  const [notificationsOpen, setNotificationsOpen] = useState(false)
+  const [openRequest, setOpenRequest] = useState({ bookingId: '', count: 0 })
+  const attention = attentionItems(bookings)
+
+  useEffect(() => {
+    if (!openRequest.bookingId) return
+    document
+      .getElementById(`${openRequest.bookingId}-card`)
+      ?.scrollIntoView?.({ behavior: 'smooth', block: 'center' })
+  }, [openRequest])
+
+  function openBooking(bookingId: string) {
+    setNotificationsOpen(false)
+    setOpenRequest((current) => ({ bookingId, count: current.count + 1 }))
+  }
 
   function replaceBooking(updated: Booking) {
     setBookings((current) => current.map((booking) => (booking.id === updated.id ? updated : booking)))
@@ -112,7 +129,12 @@ export function ItineraryScreen({
           title={mockTrip.title}
           destination={mockTrip.destination}
           dateRange={mockTrip.dateRange}
+          notificationLabel={attentionLabel(attention.length)}
+          hasNotifications={attention.length > 0}
+          notificationsOpen={notificationsOpen}
+          onNotifications={() => setNotificationsOpen((open) => !open)}
         />
+        {notificationsOpen ? <NotificationsPanel items={attention} onSelect={openBooking} /> : null}
 
         {next ? <NextTravelCard item={toCardItem(next)} /> : null}
 
@@ -152,7 +174,12 @@ export function ItineraryScreen({
 
           <div className="space-y-3">
             {bookings.map((booking) => (
-              <BookingCard key={booking.id} booking={booking} onChange={replaceBooking} />
+              <BookingCard
+                key={booking.id}
+                booking={booking}
+                onChange={replaceBooking}
+                openRequest={openRequest.bookingId === booking.id ? openRequest.count : 0}
+              />
             ))}
           </div>
         </section>

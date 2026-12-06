@@ -105,9 +105,11 @@ interface BookingCardProps {
   booking: Booking
   /** Called with the updated booking after the traveler changes it. */
   onChange?: (booking: Booking) => void
+  /** A number that goes up each time something (like a notification) asks for this card to open. */
+  openRequest?: number
 }
 
-export function BookingCard({ booking: given, onChange }: BookingCardProps) {
+export function BookingCard({ booking: given, onChange, openRequest = 0 }: BookingCardProps) {
   // The card shows its own copy so it works on its own; a new booking from the screen replaces it.
   const [booking, setBooking] = useState(given)
   const [shown, setShown] = useState(given)
@@ -115,7 +117,12 @@ export function BookingCard({ booking: given, onChange }: BookingCardProps) {
     setShown(given)
     setBooking(given)
   }
-  const [isOpen, setIsOpen] = useState(given.type === 'flight')
+  const [isOpen, setIsOpen] = useState(given.type === 'flight' || openRequest > 0)
+  const [seenRequest, setSeenRequest] = useState(openRequest)
+  if (openRequest !== seenRequest) {
+    setSeenRequest(openRequest)
+    if (openRequest > 0) setIsOpen(true)
+  }
   const [editing, setEditing] = useState<string | null>(null)
   const Icon = bookingIcons[booking.type]
   const conflicts = booking.conflicts ?? []
@@ -177,7 +184,7 @@ export function BookingCard({ booking: given, onChange }: BookingCardProps) {
 
 
   return (
-    <article className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+    <article id={`${booking.id}-card`} className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
       <button
         type="button"
         onClick={() => setIsOpen((current) => !current)}

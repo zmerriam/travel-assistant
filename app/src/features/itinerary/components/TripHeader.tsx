@@ -5,6 +5,10 @@ interface TripHeaderProps {
   title: string
   destination: string
   dateRange: string
+  notificationLabel?: string
+  hasNotifications?: boolean
+  notificationsOpen?: boolean
+  onNotifications?: () => void
 }
 
 export function TripHeader({
@@ -12,6 +16,10 @@ export function TripHeader({
   title,
   destination,
   dateRange,
+  notificationLabel = 'Notifications',
+  hasNotifications = false,
+  notificationsOpen = false,
+  onNotifications,
 }: TripHeaderProps) {
   return (
     <header className="px-5 pb-6 pt-5 sm:px-7 sm:pt-7">
@@ -22,11 +30,15 @@ export function TripHeader({
         </div>
         <button
           type="button"
-          aria-label="Notifications"
+          aria-label={notificationLabel}
+          aria-expanded={notificationsOpen}
+          onClick={onNotifications}
           className="relative flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
         >
           <Bell size={19} />
-          <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full border-2 border-white bg-orange-500" />
+          {hasNotifications && (
+            <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full border-2 border-white bg-orange-500" />
+          )}
         </button>
       </div>
 
