@@ -1,5 +1,6 @@
 import type { Conflict } from '../domain/conflicts'
 import type { FieldAuthor } from '../domain/field'
+import type { PendingChange } from '../domain/proposeChange'
 
 export type BookingType = 'flight' | 'hotel' | 'car'
 
@@ -36,7 +37,20 @@ export interface Booking {
   references: ReferenceNumber[]
   /** Details whose documents disagree. Every value is kept; none is picked. */
   conflicts?: Conflict[]
+  /** A newer document changed a detail. The old value stays until the traveler chooses. */
+  pendingChange?: ReviewableChange
+  events?: BookingEvent[]
 }
+
+/** Something that happens on a given day of the trip, such as a departure or a check-in. */
+export interface BookingEvent {
+  date: string
+  label: string
+  /** The booking detail that holds this event's time, so edits and accepted changes show up here too. */
+  detail?: string
+}
+
+export type ReviewableChange = Pick<PendingChange, 'detail' | 'current' | 'proposed'>
 
 export interface TravelDayItem {
   eyebrow: string
