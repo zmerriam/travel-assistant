@@ -1,6 +1,7 @@
 import { findConflicts } from '../domain/conflicts'
 import { foundField } from '../domain/field'
 import type { BookingRecord } from '../domain/mergeImport'
+import { proposeChange } from '../domain/proposeChange'
 import type { Trip } from '../types/trip'
 
 /** A made-up document sentence for the sample trip (not a real booking). */
@@ -15,6 +16,19 @@ const harborCourtCheckIn = [
   sampleDocument('2:00 PM', 'booking-site-receipt', 'Earliest check-in is 2:00 PM.'),
   sampleDocument('12:00 PM', 'harbor-court-follow-up', 'Your room will be ready at 12:00 PM.'),
 ]
+
+/** Made-up rental-car documents: a later email moves the pick-up time. */
+const hertzPickUp = sampleDocument('10:00 AM', 'hertz-confirmation', 'Pick up your car at 10:00 AM.')
+const [hertzPickUpChange] = proposeChange(
+  { id: 'car-hertz', confirmation: 'K47910382', details: { 'Pick-up': hertzPickUp } },
+  {
+    id: 'hertz-update',
+    confirmation: 'K47910382',
+    details: {
+      'Pick-up': sampleDocument('11:30 AM', 'hertz-update', 'Your pick-up time has changed to 11:30 AM.'),
+    },
+  },
+)
 
 export const mockTrip: Trip = {
   id: 'trip-sfo-2026',
@@ -88,12 +102,14 @@ export const mockTrip: Trip = {
       timeLabel: 'Pick up at 10:00 AM',
       status: 'confirmed',
       details: [
+        { label: 'Pick-up', value: hertzPickUp.value, status: 'found', source: hertzPickUp.source },
         { label: 'Vehicle', value: 'Midsize SUV' },
         { label: 'Return', value: 'Nov 26, 9:00 AM' },
       ],
       references: [
         { label: 'Hertz confirmation', value: 'K47910382' },
       ],
+      pendingChange: hertzPickUpChange,
     },
   ],
 }

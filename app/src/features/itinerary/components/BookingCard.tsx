@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { CopyButton } from '../../../components/CopyButton'
 import type { Conflict } from '../../../domain/conflicts'
 import type { Booking, BookingDetail, BookingType } from '../../../types/trip'
+import { ChangeReview } from './ChangeReview'
 import { ConflictBlock } from './ConflictBlock'
 
 function detailValue(detail: BookingDetail): string {
@@ -127,9 +128,37 @@ export function BookingCard({ booking: given, onChange }: BookingCardProps) {
     onChange?.(next)
   }
 
+  function acceptNewValue() {
+    const change = booking.pendingChange
+    if (!change) return
+    update({
+      ...booking,
+      details: booking.details.map(
+        (detail): BookingDetail =>
+          detail.label === change.detail
+            ? {
+                label: detail.label,
+                value: change.proposed.value,
+                status: 'found',
+                source: change.proposed.source,
+                author: change.proposed.author,
+              }
+            : detail,
+      ),
+      timeLabel: booking.timeLabel.replace(change.current.value, change.proposed.value),
+      pendingChange: undefined,
+    })
+  }
+
+  function keepOldValue() {
+    update({ ...booking, pendingChange: undefined })
+  }
+
   function saveDetail(label: string, value: string) {
     update({
       ...booking,
+      // Editing the detail under review settles it: the traveler's value wins.
+      pendingChange: booking.pendingChange?.detail === label ? undefined : booking.pendingChange,
       details: booking.details.map(
         (detail): BookingDetail =>
           detail.label === label
@@ -166,6 +195,11 @@ export function BookingCard({ booking: given, onChange }: BookingCardProps) {
             <span className="truncate text-sm font-bold text-slate-950">
               {booking.title}
             </span>
+            {booking.pendingChange && (
+              <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-sky-800">
+                Change to review
+              </span>
+            )}
             {conflicts.length > 0 && (
               <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-800">
                 Sources disagree
@@ -201,6 +235,15 @@ export function BookingCard({ booking: given, onChange }: BookingCardProps) {
             </p>
           ) : (
             <p className="text-xs font-medium text-slate-500">{booking.timeLabel}</p>
+          )}
+          {booking.pendingChange && (
+            <div className="mt-3">
+              <ChangeReview
+                change={booking.pendingChange}
+                onUseNew={acceptNewValue}
+                onKeepOld={keepOldValue}
+              />
+            </div>
           )}
           {conflicts.length > 0 && (
             <div className="mt-3 space-y-3">
