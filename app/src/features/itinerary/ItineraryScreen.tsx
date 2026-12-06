@@ -8,6 +8,7 @@ import type { Booking, TravelDayItem } from '../../types/trip'
 import { attentionItems, attentionLabel } from './attention'
 import { applyImport } from './bookingRecords'
 import { AddBookingForm } from './components/AddBookingForm'
+import { AssistantView } from './components/AssistantView'
 import { BookingCard } from './components/BookingCard'
 import { BottomNavigation } from './components/BottomNavigation'
 import { CalendarView } from './components/CalendarView'
@@ -152,6 +153,7 @@ export function ItineraryScreen({
         {notificationsOpen ? <NotificationsPanel items={attention} onSelect={openBooking} /> : null}
 
         {view === 'calendar' ? <CalendarView bookings={bookings} /> : null}
+        {view === 'assistant' ? <AssistantView bookings={bookings} /> : null}
 
         {view === 'itinerary' ? (
         <>
