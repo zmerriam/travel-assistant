@@ -1,6 +1,6 @@
 import { CalendarDays, MessageCircle, Plus, Route } from 'lucide-react'
 
-export function BottomNavigation() {
+export function BottomNavigation({ onAdd }: { onAdd?: () => void } = {}) {
   return (
     <nav
       aria-label="Primary navigation"
@@ -25,6 +25,7 @@ export function BottomNavigation() {
         <button
           type="button"
           aria-label="Add a booking"
+          onClick={onAdd}
           className="-mt-5 mx-3 flex h-14 w-14 items-center justify-center rounded-full bg-slate-950 text-white shadow-lg shadow-slate-950/20 transition hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2"
         >
           <Plus size={24} />

@@ -1,5 +1,6 @@
 import { findConflicts } from '../domain/conflicts'
 import { foundField } from '../domain/field'
+import type { BookingRecord } from '../domain/mergeImport'
 import type { Trip } from '../types/trip'
 
 /** A made-up document sentence for the sample trip (not a real booking). */
@@ -69,7 +70,8 @@ export const mockTrip: Trip = {
       status: 'confirmed',
       details: [
         { label: 'Address', value: '165 Steuart St' },
-        { label: 'Room', value: 'King room' },
+        { label: 'Room', value: '1204' },
+        { label: 'Bed', value: 'King' },
       ],
       references: [
         { label: 'Hotel confirmation', value: 'HC-982641' },
@@ -95,3 +97,15 @@ export const mockTrip: Trip = {
     },
   ],
 }
+
+/** A made-up re-sent hotel confirmation, merged in when the sample documents are imported. */
+export const sampleReimport: BookingRecord[] = [
+  {
+    id: 'harbor-court-reissue',
+    kind: 'hotel',
+    confirmation: 'HC-982641',
+    details: {
+      Room: sampleDocument('1204', 'harbor-court-reissue', 'Your room number is 1204.'),
+    },
+  },
+]

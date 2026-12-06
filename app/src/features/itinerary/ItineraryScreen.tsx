@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import { mockTrip } from '../../data/mockTrip'
+import { mockTrip, sampleReimport } from '../../data/mockTrip'
 import { foundField } from '../../domain/field'
 import { nextTravelItem, type ScheduledItem } from '../../domain/nextTravelItem'
 import { sampleImportDocuments } from '../../domain/sampleDocuments'
 import { summarizeImport, type ImportSummary } from '../../domain/summarizeImport'
-import type { TravelDayItem } from '../../types/trip'
+import type { Booking, TravelDayItem } from '../../types/trip'
+import { applyImport } from './bookingRecords'
+import { AddBookingForm } from './components/AddBookingForm'
 import { BookingCard } from './components/BookingCard'
 import { BottomNavigation } from './components/BottomNavigation'
 import { ImportSummaryPanel } from './components/ImportSummaryPanel'
@@ -83,6 +85,24 @@ export function ItineraryScreen({
 } = {}) {
   const next = nextTravelItem(items, now)
   const [importSummary, setImportSummary] = useState<ImportSummary | null>(null)
+  const [bookings, setBookings] = useState<Booking[]>(() => mockTrip.bookings)
+  const [adding, setAdding] = useState(false)
+  const [addedCount, setAddedCount] = useState(0)
+
+  function replaceBooking(updated: Booking) {
+    setBookings((current) => current.map((booking) => (booking.id === updated.id ? updated : booking)))
+  }
+
+  function importSamples() {
+    setImportSummary(summarizeImport(sampleImportDocuments))
+    setBookings((current) => applyImport(current, sampleReimport))
+  }
+
+  function addBooking(booking: Booking) {
+    setBookings((current) => [...current, booking])
+    setAddedCount((count) => count + 1)
+    setAdding(false)
+  }
 
   return (
     <div className="mx-auto min-h-screen max-w-[480px] bg-[#f7f8fa] shadow-app">
@@ -110,27 +130,34 @@ export function ItineraryScreen({
               </h2>
             </div>
             <span className="rounded-full bg-slate-200/70 px-2.5 py-1 text-xs font-bold text-slate-600">
-              {mockTrip.bookings.length} items
+              {bookings.length} items
             </span>
           </div>
 
           <button
             type="button"
-            onClick={() => setImportSummary(summarizeImport(sampleImportDocuments))}
+            onClick={importSamples}
             className="mb-4 min-h-12 w-full rounded-2xl bg-slate-950 px-4 py-3 text-sm font-bold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2"
           >
             Import sample documents
           </button>
           {importSummary ? <ImportSummaryPanel summary={importSummary} /> : null}
+          {adding ? (
+            <AddBookingForm
+              id={`added-${addedCount + 1}`}
+              onSave={addBooking}
+              onCancel={() => setAdding(false)}
+            />
+          ) : null}
 
           <div className="space-y-3">
-            {mockTrip.bookings.map((booking) => (
-              <BookingCard key={booking.id} booking={booking} />
+            {bookings.map((booking) => (
+              <BookingCard key={booking.id} booking={booking} onChange={replaceBooking} />
             ))}
           </div>
         </section>
       </main>
-      <BottomNavigation />
+      <BottomNavigation onAdd={() => setAdding(true)} />
     </div>
   )
 }
