@@ -15,7 +15,10 @@ function DetailSource({ detail }: { detail: BookingDetail }) {
   const [open, setOpen] = useState(false)
   const sentence = detail.source?.sentence ?? ''
   const showControl =
-    sentence !== '' && detail.status !== 'not_found' && detail.status !== 'unsure'
+    sentence !== '' &&
+    detail.status !== 'not_found' &&
+    detail.status !== 'unsure' &&
+    detail.author !== 'traveler'
   if (!showControl || !detail.source) return null
 
   return (
@@ -34,6 +37,47 @@ function DetailSource({ detail }: { detail: BookingDetail }) {
           {detail.source.sentence}
         </p>
       )}
+    </div>
+  )
+}
+
+function DetailEditor({
+  detail,
+  onSave,
+  onCancel,
+}: {
+  detail: BookingDetail
+  onSave: (value: string) => void
+  onCancel: () => void
+}) {
+  const [value, setValue] = useState(detail.status === 'found' || !detail.status ? detail.value ?? '' : '')
+  const canSave = value.trim() !== ''
+
+  return (
+    <div className="mt-1 flex flex-wrap items-center gap-2">
+      <input
+        type="text"
+        aria-label={detail.label}
+        value={value}
+        onChange={(event) => setValue(event.target.value)}
+        className="w-32 rounded-lg border border-slate-300 px-2 py-1 text-sm text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+      />
+      <button
+        type="button"
+        aria-label={`Save ${detail.label}`}
+        disabled={!canSave}
+        onClick={() => onSave(value.trim())}
+        className="rounded-lg bg-slate-950 px-2 py-1 text-xs font-bold text-white disabled:bg-slate-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+      >
+        Save
+      </button>
+      <button
+        type="button"
+        onClick={onCancel}
+        className="rounded-lg border border-slate-300 px-2 py-1 text-xs font-bold text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+      >
+        Cancel
+      </button>
     </div>
   )
 }
@@ -58,15 +102,49 @@ const iconColors: Record<BookingType, string> = {
 
 interface BookingCardProps {
   booking: Booking
+  /** Called with the updated booking after the traveler changes it. */
+  onChange?: (booking: Booking) => void
 }
 
-export function BookingCard({ booking }: BookingCardProps) {
-  const [isOpen, setIsOpen] = useState(booking.type === 'flight')
+export function BookingCard({ booking: given, onChange }: BookingCardProps) {
+  // The card shows its own copy so it works on its own; a new booking from the screen replaces it.
+  const [booking, setBooking] = useState(given)
+  const [shown, setShown] = useState(given)
+  if (given !== shown) {
+    setShown(given)
+    setBooking(given)
+  }
+  const [isOpen, setIsOpen] = useState(given.type === 'flight')
+  const [editing, setEditing] = useState<string | null>(null)
   const Icon = bookingIcons[booking.type]
   const conflicts = booking.conflicts ?? []
   const conflictedDetails = new Set(conflicts.map((conflict) => conflict.detail))
   const conflictInTimeLabel = conflictMentionedIn(booking.timeLabel, conflicts)
   const visibleDetails = booking.details.filter((detail) => !conflictedDetails.has(detail.label))
+
+  function update(next: Booking) {
+    setBooking(next)
+    onChange?.(next)
+  }
+
+  function saveDetail(label: string, value: string) {
+    update({
+      ...booking,
+      details: booking.details.map(
+        (detail): BookingDetail =>
+          detail.label === label
+            ? {
+                label,
+                value,
+                status: 'found',
+                source: { documentId: 'traveler', sentence: 'Entered by you.' },
+                author: 'traveler',
+              }
+            : detail,
+      ),
+    })
+    setEditing(null)
+  }
 
 
   return (
@@ -135,10 +213,33 @@ export function BookingCard({ booking }: BookingCardProps) {
             {visibleDetails.map((detail) => (
               <div key={detail.label}>
                 <dt className="text-[11px] text-slate-400">{detail.label}</dt>
-                <dd className="mt-0.5 text-sm font-semibold text-slate-800">
-                  {detailValue(detail)}
-                </dd>
-                <DetailSource detail={detail} />
+                {editing === detail.label ? (
+                  <DetailEditor
+                    detail={detail}
+                    onSave={(value) => saveDetail(detail.label, value)}
+                    onCancel={() => setEditing(null)}
+                  />
+                ) : (
+                  <>
+                    <dd className="mt-0.5 text-sm font-semibold text-slate-800">
+                      {detailValue(detail)}
+                      {detail.author === 'traveler' && (
+                        <span className="ml-2 rounded-full bg-sky-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-sky-700">
+                          Entered by you
+                        </span>
+                      )}
+                    </dd>
+                    <DetailSource detail={detail} />
+                    <button
+                      type="button"
+                      aria-label={`Edit ${detail.label}`}
+                      onClick={() => setEditing(detail.label)}
+                      className="mt-1 text-xs font-bold text-slate-500 underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+                    >
+                      Edit
+                    </button>
+                  </>
+                )}
               </div>
             ))}
           </dl>

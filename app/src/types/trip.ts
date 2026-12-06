@@ -1,4 +1,5 @@
 import type { Conflict } from '../domain/conflicts'
+import type { FieldAuthor } from '../domain/field'
 
 export type BookingType = 'flight' | 'hotel' | 'car'
 
@@ -19,6 +20,8 @@ export interface BookingDetail {
     documentId: string
     sentence: string
   }
+  /** Who entered the value. Traveler edits are never overwritten by a later import. */
+  author?: FieldAuthor
 }
 
 export interface Booking {
