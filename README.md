@@ -32,7 +32,25 @@ npm install
 npm run dev
 ```
 
-See [`app/README.md`](app/README.md) for its structure and other commands.
+Then open http://localhost:5173. `npm test` runs the tests. See [`app/README.md`](app/README.md) for its structure and other commands.
+
+## Use it on your phone
+
+The app is an installable web app, so it can sit on a phone's home screen and open full-screen like a native app.
+
+1. Open the live link on your phone: **[add the Vercel link here]**
+2. Add it to the home screen:
+   - **iPhone (Safari):** Share, then **Add to Home Screen**
+   - **Android (Chrome):** the ⋮ menu, then **Install app** (or **Add to Home screen**)
+3. Open it from the new plane icon. After it has loaded once online, it also opens offline.
+
+### Deploying your own copy
+
+The live link is hosted on Vercel and redeploys whenever `main` changes. To set it up (once):
+
+1. Sign in at vercel.com with GitHub and import this repository.
+2. Set **Root Directory** to `app`. Vercel detects Vite: the build command is `npm run build` and the output folder is `dist`.
+3. Deploy, then put the link it gives you in step 1 above.
 
 ## Recreate the analysis
 
