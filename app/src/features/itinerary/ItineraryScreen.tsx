@@ -10,10 +10,12 @@ import { applyImport } from './bookingRecords'
 import { AddBookingForm } from './components/AddBookingForm'
 import { BookingCard } from './components/BookingCard'
 import { BottomNavigation } from './components/BottomNavigation'
+import { CalendarView } from './components/CalendarView'
 import { ImportSummaryPanel } from './components/ImportSummaryPanel'
 import { NotificationsPanel } from './components/NotificationsPanel'
 import { NextTravelCard } from './components/NextTravelCard'
 import { TripHeader } from './components/TripHeader'
+import type { ScreenView } from './views'
 
 type ScreenItem = ScheduledItem & { display?: TravelDayItem }
 
@@ -91,6 +93,7 @@ export function ItineraryScreen({
   const [adding, setAdding] = useState(false)
   const [addedCount, setAddedCount] = useState(0)
   const [notificationsOpen, setNotificationsOpen] = useState(false)
+  const [view, setView] = useState<ScreenView>('itinerary')
   const [openRequest, setOpenRequest] = useState({ bookingId: '', count: 0 })
   const attention = attentionItems(bookings)
 
@@ -101,7 +104,19 @@ export function ItineraryScreen({
       ?.scrollIntoView?.({ behavior: 'smooth', block: 'center' })
   }, [openRequest])
 
+  function navigate(next: ScreenView) {
+    setView(next)
+    setNotificationsOpen(false)
+    if (next === 'itinerary') document.getElementById('itinerary')?.scrollIntoView?.({ behavior: 'smooth' })
+  }
+
+  function startAdding() {
+    setView('itinerary')
+    setAdding(true)
+  }
+
   function openBooking(bookingId: string) {
+    setView('itinerary')
     setNotificationsOpen(false)
     setOpenRequest((current) => ({ bookingId, count: current.count + 1 }))
   }
@@ -136,6 +151,10 @@ export function ItineraryScreen({
         />
         {notificationsOpen ? <NotificationsPanel items={attention} onSelect={openBooking} /> : null}
 
+        {view === 'calendar' ? <CalendarView bookings={bookings} /> : null}
+
+        {view === 'itinerary' ? (
+        <>
         {next ? <NextTravelCard item={toCardItem(next)} /> : null}
 
         <section aria-labelledby="bookings-heading" className="px-4 pb-28 pt-8 sm:px-6">
@@ -183,8 +202,10 @@ export function ItineraryScreen({
             ))}
           </div>
         </section>
+        </>
+        ) : null}
       </main>
-      <BottomNavigation onAdd={() => setAdding(true)} />
+      <BottomNavigation current={view} onNavigate={navigate} onAdd={startAdding} />
     </div>
   )
 }

@@ -2,11 +2,16 @@ import { findConflicts } from '../domain/conflicts'
 import { foundField } from '../domain/field'
 import type { BookingRecord } from '../domain/mergeImport'
 import { proposeChange } from '../domain/proposeChange'
-import type { Trip } from '../types/trip'
+import type { BookingDetail, Trip } from '../types/trip'
 
 /** A made-up document sentence for the sample trip (not a real booking). */
 function sampleDocument(value: string, documentId: string, sentence: string) {
   return foundField({ value, source: { documentId, sentence }, author: 'import' })
+}
+
+/** One detail row with the made-up document sentence it came from. */
+function sourced(label: string, value: string, documentId: string, sentence: string): BookingDetail {
+  return { label, value, status: 'found', source: { documentId, sentence } }
 }
 
 /** Made-up hotel documents that disagree on check-in, like the October hotel in our study. */
@@ -65,10 +70,12 @@ export const mockTrip: Trip = {
       timeLabel: '2:35 PM–5:54 PM',
       status: 'checked-in',
       details: [
-        { label: 'Terminal', value: 'C' },
-        { label: 'Gate', value: 'C71' },
-        { label: 'Seat', value: '21A' },
+        sourced('Departure', '2:35 PM', 'united-itinerary', 'Departure time is 2:35 PM.'),
+        sourced('Terminal', 'C', 'united-itinerary', 'Depart from terminal C.'),
+        sourced('Gate', 'C71', 'united-itinerary', 'Gate C71.'),
+        sourced('Seat', '21A', 'united-itinerary', 'Seat 21A.'),
       ],
+      events: [{ date: '2026-11-22', label: 'Depart EWR → SFO', detail: 'Departure' }],
       references: [
         { label: 'United confirmation', value: 'H7K2PL' },
         { label: 'Agency trip ID', value: 'TR-408219' },
@@ -83,15 +90,19 @@ export const mockTrip: Trip = {
       timeLabel: 'Check-in from 3:00 PM',
       status: 'confirmed',
       details: [
-        { label: 'Address', value: '165 Steuart St' },
-        { label: 'Room', value: '1204' },
-        { label: 'Bed', value: 'King' },
+        sourced('Address', '165 Steuart St', 'harbor-court-confirmation', 'Hotel address: 165 Steuart St.'),
+        sourced('Room', '1204', 'harbor-court-confirmation', 'Your room number is 1204.'),
+        sourced('Bed', 'King', 'harbor-court-confirmation', 'Bed: King.'),
       ],
       references: [
         { label: 'Hotel confirmation', value: 'HC-982641' },
         { label: 'Booking.com PIN', value: '7394' },
       ],
       conflicts: findConflicts({ 'Check-in': harborCourtCheckIn }),
+      events: [
+        { date: '2026-11-22', label: 'Check in', detail: 'Check-in' },
+        { date: '2026-11-24', label: 'Check out', detail: 'Check-out' },
+      ],
     },
     {
       id: 'car-hertz',
@@ -103,13 +114,17 @@ export const mockTrip: Trip = {
       status: 'confirmed',
       details: [
         { label: 'Pick-up', value: hertzPickUp.value, status: 'found', source: hertzPickUp.source },
-        { label: 'Vehicle', value: 'Midsize SUV' },
-        { label: 'Return', value: 'Nov 26, 9:00 AM' },
+        sourced('Vehicle', 'Midsize SUV', 'hertz-confirmation', 'Vehicle: Midsize SUV.'),
+        sourced('Return', '9:00 AM', 'hertz-confirmation', 'Return the car by 9:00 AM on November 26.'),
       ],
       references: [
         { label: 'Hertz confirmation', value: 'K47910382' },
       ],
       pendingChange: hertzPickUpChange,
+      events: [
+        { date: '2026-11-24', label: 'Pick up', detail: 'Pick-up' },
+        { date: '2026-11-26', label: 'Return', detail: 'Return' },
+      ],
     },
   ],
 }
