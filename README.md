@@ -38,7 +38,7 @@ Then open http://localhost:5173. `npm test` runs the tests. See [`app/README.md`
 
 The app is an installable web app, so it can sit on a phone's home screen and open full-screen like a native app.
 
-1. Open the live link on your phone: **[[add the Vercel link here](https://travel-assistant-amber.vercel.app/)]**
+1. Open the live link on your phone: **[[https://travel-assistant-amber.vercel.app/](https://travel-assistant-amber.vercel.app/)]**
 2. Add it to the home screen:
    - **iPhone (Safari):** Share, then **Add to Home Screen**
    - **Android (Chrome):** the ⋮ menu, then **Install app** (or **Add to Home screen**)
